@@ -1,0 +1,35 @@
+/* Fin Risk AI — design tokens (Stage 3). Single source of truth for the visual identity.
+   Colors mirror tailwind.config.js; use the Tailwind classes in components, these variables in raw CSS. */
+:root {
+  /* palette */
+  --c-navy: #061A33;
+  --c-navy-dark: #0B2547;
+  --c-emerald: #00D6A0;
+  --c-neon: #20E6CF;
+  --c-white: #FFFFFF;
+  --c-paper: #F4F8FC;
+  --c-text: #142B46;
+  /* semantic (data colours stay readable on dark and light) */
+  --c-warn: #f5b84b;
+  --c-danger: #ef5a5a;
+  --c-info: #4f9bff;
+  /* gradients */
+  --g-accent: linear-gradient(180deg, #20E6CF 0%, #00D6A0 100%);
+  --g-hero: radial-gradient(120% 90% at 70% 0%, #12396d 0%, #0B2547 42%, #061A33 100%);
+  /* radii */
+  --r-sm: 12px; --r-md: 20px; --r-lg: 28px; --r-pill: 999px;
+  /* spacing rhythm (section padding) */
+  --s-section: clamp(5rem, 9vw, 8rem);
+  /* elevation */
+  --e-card: 0 1px 2px rgba(6,26,51,.06), 0 14px 40px -12px rgba(6,26,51,.2);
+  --e-float: 0 30px 80px -24px rgba(6,26,51,.55);
+  --e-glow: 0 0 60px -10px rgba(0,214,160,.55);
+  /* motion */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-fast: .2s; --dur-base: .4s; --dur-slow: .8s;
+  /* type scale (fluid) */
+  --t-display: clamp(2.6rem, 1.4rem + 4.6vw, 4.4rem);
+  --t-h2: clamp(1.9rem, 1.2rem + 2.4vw, 3rem);
+  --t-lead: clamp(1.05rem, .98rem + .4vw, 1.25rem);
+}
