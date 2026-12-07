@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Btn from '../ui/Btn';
 import Reveal from '../ui/Reveal';
@@ -21,7 +21,7 @@ export default function Hero() {
   const t = useT();
   return (
     <section id="top" className="w w-hero">
-      <img className="w-hero__img" src="/images/hero-skyline.jpg" alt={t.photos.skyline} fetchpriority="high" />
+      <img className="w-hero__img" src={import.meta.env.BASE_URL + "images/hero-skyline.jpg"} alt={t.photos.skyline} fetchpriority="high" />
       <div className="w-hero__shade" aria-hidden="true" />
       <div className="w-wrap w-hero__inner">
         <Reveal>
@@ -43,3 +43,4 @@ export default function Hero() {
     </section>
   );
 }
+

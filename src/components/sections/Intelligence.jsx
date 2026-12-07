@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import Btn from '../ui/Btn';
 import Reveal from '../ui/Reveal';
 import { useT } from '../../i18n';
@@ -10,7 +10,7 @@ export default function Intelligence() {
   return (
     <section id="intelligence" className="w w-split">
       <div className="w-split__photo">
-        <img src="/images/sunlit-towers.jpg" alt={t.photos.sunlit} loading="lazy" />
+        <img src={import.meta.env.BASE_URL + "images/sunlit-towers.jpg"} alt={t.photos.sunlit} loading="lazy" />
       </div>
       <Reveal className="w-split__copy">
         <span className="w-kicker">{i.kicker}</span>
@@ -26,3 +26,4 @@ export default function Intelligence() {
     </section>
   );
 }
+

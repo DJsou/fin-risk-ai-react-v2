@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import Btn from '../ui/Btn';
 import Reveal from '../ui/Reveal';
 import { useT } from '../../i18n';
@@ -8,7 +8,7 @@ export default function CtaBand() {
   const t = useT();
   return (
     <section id="start" className="w w-cta">
-      <img src="/images/team-meeting.jpg" alt={t.photos.meeting} loading="lazy" />
+      <img src={import.meta.env.BASE_URL + "images/team-meeting.jpg"} alt={t.photos.meeting} loading="lazy" />
       <Reveal className="w-wrap">
         <h2>{t.cta.title}</h2>
         <p>{t.cta.text}</p>
@@ -20,3 +20,4 @@ export default function CtaBand() {
     </section>
   );
 }
+
