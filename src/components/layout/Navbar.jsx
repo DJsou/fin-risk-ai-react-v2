@@ -14,7 +14,8 @@ const IDS = NAV_SECTIONS.map((section) => section.id);
 
 export default function Navbar() {
   const t = useT();
-  const scrolled = useScrolled();
+  const scrolledPage = useScrolled();
+  const [pastHero, setPastHero] = useState(false);
   const active = useScrollSpy(IDS);
 
   const [open, setOpen] = useState(false);
@@ -22,6 +23,21 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const onHome = pathname === '/';
+
+  /* on the home page the bar is see-through while the hero image is behind it; it turns white only after the hero is gone */
+  useEffect(() => {
+    if (!onHome) return undefined;
+    const check = () => {
+      const hero = document.querySelector('.w-hero');
+      const bar = document.querySelector('.w-nav');
+      setPastHero(hero && bar ? hero.getBoundingClientRect().bottom <= bar.offsetHeight : window.scrollY > 24);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, [onHome]);
+  const scrolled = onHome ? pastHero : scrolledPage;
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -49,7 +65,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`w w-nav w-nav--single-row${scrolled ? ' w-nav--solid' : ''}${onHome ? ' w-nav--over' : ''}`}>
+      <header className={`w w-nav w-nav--single-row${scrolled ? ' w-nav--solid' : ''}${onHome ? ' w-nav--over' : ''}${onHome && scrolledPage && !pastHero ? ' w-nav--glass' : ''}`}>
         <div className="w-wrap w-nav__bar">
 
           <Link

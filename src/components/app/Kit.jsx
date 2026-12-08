@@ -9,7 +9,7 @@ const tones = { ok: 'bg-emerald-100 text-emerald-700', warn: 'bg-amber-100 text-
 export const Badge = ({ tone = 'gray', children }) => <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${tones[tone]}`}>{children}</span>;
 export const LevelBadge = ({ s }) => { const l = level(s); return <Badge tone={{ critical: 'bad', high: 'warn', medium: 'info', low: 'ok' }[l]}>{s} · {l}</Badge>; };
 export const Card = ({ title, actions, children, className = '' }) => (
-  <section className={`min-w-0 max-w-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 ${className}`}>
+  <section className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm ${className}`}>
     {(title || actions) && <div className="mb-4 flex flex-wrap items-center justify-between gap-2">{title && <h3 className="font-extrabold text-brand-900">{title}</h3>}<div className="flex flex-wrap gap-2">{actions}</div></div>}
     {children}
   </section>
@@ -17,7 +17,7 @@ export const Card = ({ title, actions, children, className = '' }) => (
 export const Stat = ({ label, value, sub, tone = 'ok' }) => (
   <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><p className="text-xs font-semibold text-slate-500">{label}</p><p className="mt-1 text-2xl font-extrabold text-brand-900" dir="ltr">{value}</p>{sub && <p className={`mt-1 text-xs font-bold ${tone === 'bad' ? 'text-red-600' : tone === 'warn' ? 'text-amber-600' : 'text-emerald-600'}`}>{sub}</p>}</div>
 );
-export const Grid = ({ cols = 4, children }) => <div className={`grid grid-cols-2 gap-3 sm:gap-4 ${cols === 4 ? 'xl:grid-cols-4' : cols === 3 ? 'xl:grid-cols-3' : ''}`}>{children}</div>;
+export const Grid = ({ cols = 4, children }) => <div className={`grid gap-4 sm:grid-cols-2 ${cols === 4 ? 'xl:grid-cols-4' : cols === 3 ? 'xl:grid-cols-3' : ''}`}>{children}</div>;
 export const Btn = ({ tone = 'primary', className = '', ...p }) => (
   <button {...p} className={`rounded-full px-4 py-2 text-sm font-bold transition disabled:opacity-40 ${tone === 'primary' ? 'bg-gold text-gold-on hover:bg-gold-hover' : tone === 'danger' ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'border border-slate-300 text-brand-900 hover:bg-slate-100'} ${className}`} />
 );
@@ -105,8 +105,8 @@ export const ScatterC = ({ data, h = 300 }) => <Box h={h}><ScatterChart><Cartesi
 export function Matrix({ risks, onCell }) {
   const L = useL();
   return (
-    <div dir="ltr" className="overflow-x-auto"><div className="grid min-w-[280px] grid-cols-[auto_repeat(5,minmax(0,1fr))] gap-1 text-center text-xs">
-      {[5, 4, 3, 2, 1].map((i) => (<Fragment key={i}><div className="grid place-items-center pe-2 font-bold text-slate-500">I{i}</div>{[1, 2, 3, 4, 5].map((p) => { const here = risks.filter((r) => r.p === p && r.i === i); return <button key={`${p}${i}`} onClick={() => onCell?.(here)} className="min-h-[48px] rounded-lg p-1 sm:min-h-[48px] sm:min-h-[64px] text-white" style={{ background: LEVEL_COLOR[level(p * i)], opacity: 0.55 + here.length * 0.15 }}><b>{p * i}</b><div className="text-[10px] leading-tight">{here.map((r) => L(r.name).slice(0, 14)).join(' · ')}</div></button>; })}</Fragment>))}
+    <div dir="ltr" className="overflow-x-auto"><div className="grid min-w-[420px] grid-cols-[auto_repeat(5,1fr)] gap-1 text-center text-xs">
+      {[5, 4, 3, 2, 1].map((i) => (<Fragment key={i}><div className="grid place-items-center pe-2 font-bold text-slate-500">I{i}</div>{[1, 2, 3, 4, 5].map((p) => { const here = risks.filter((r) => r.p === p && r.i === i); return <button key={`${p}${i}`} onClick={() => onCell?.(here)} className="min-h-[64px] rounded-lg p-1 text-white" style={{ background: LEVEL_COLOR[level(p * i)], opacity: 0.55 + here.length * 0.15 }}><b>{p * i}</b><div className="text-[10px] leading-tight">{here.map((r) => L(r.name).slice(0, 14)).join(' · ')}</div></button>; })}</Fragment>))}
       <div />{[1, 2, 3, 4, 5].map((p) => <div key={p} className="font-bold text-slate-500">P{p}</div>)}
     </div></div>
   );

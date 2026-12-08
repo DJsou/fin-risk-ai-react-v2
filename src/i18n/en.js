@@ -20,10 +20,10 @@ export default {
   },
   trusted: { title: 'Trusted by forward-thinking organizations', sub: 'Fictional demo brands shown for layout purposes.' },
   stats: [
-    { value: 50, prefix: '+', label: 'Partner institutions' },
-    { value: 15, prefix: '+', label: 'Risk types' },
-    { value: 98, prefix: '+', suffix: '%', label: 'Prediction accuracy' },
-    { value: 24, suffix: '/7', label: 'Continuous monitoring' },
+    { value: 24, suffix: '/7', label: 'Continuous monitoring', desc: 'Round-the-clock monitoring of all risk indicators' },
+    { value: 15, suffix: '+', label: 'Risk types', desc: 'Full coverage of market, credit, liquidity and operational risk' },
+    { value: 50, suffix: '+', label: 'Partner institutions', desc: 'Financial institutions relying on the platform for daily decisions' },
+    { value: 98, suffix: '%+', label: 'Prediction accuracy', desc: 'Financial risk analysis powered by artificial intelligence' },
   ],
   cap: {
     kicker: 'Platform capabilities',

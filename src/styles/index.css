@@ -1,6 +1,7 @@
 @import './tokens.css';
 @import './warm.css';
 @import './auth.css';
+@import './responsive.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -14,13 +15,6 @@
   ::selection { background: #D4A537; color: #2A1D04; }
   :focus-visible { outline: 3px solid #B8861B; outline-offset: 3px; border-radius: 10px; }
   button { font-family: inherit; }
-  /* Responsive safety net: grid tracks and flex items may shrink below their content width, so wide tables / matrices scroll inside
-     their own wrapper instead of stretching the page. Explicit grid-cols-* utilities still override the single-column default. */
-  .grid { grid-template-columns: minmax(0, 1fr); }
-  .grid > *, .flex-1 { min-width: 0; }
-  img, video, canvas { max-width: 100%; }
-  h1, h2, h3, h4, p, li, td, th { overflow-wrap: anywhere; }
-  table { overflow-wrap: normal; }
 }
 
 @layer components {

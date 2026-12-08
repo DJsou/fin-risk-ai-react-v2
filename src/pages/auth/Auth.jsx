@@ -55,11 +55,11 @@ export default function Auth({ mode }) {
       <div className="au-field">
         <label className="au-sr" htmlFor={`au-${k}`}>{label}</label>
         <div className={`au-input${err[k] ? ' has-error' : ''}`}>
-          <Icon strokeWidth={1.75} className="au-input__icon" aria-hidden="true" />
+          <Icon size={22} strokeWidth={1.75} className="au-input__icon" aria-hidden="true" />
           <input id={`au-${k}`} type={isPw && show ? 'text' : type} value={v[k]} onChange={set(k)} dir={dir} placeholder={label} autoComplete={autoComplete} aria-invalid={err[k] ? 'true' : undefined} aria-describedby={err[k] ? `au-${k}-e` : undefined} />
           {isPw && (
             <button type="button" className="au-input__eye" onClick={() => setShow((s) => !s)} aria-label={show ? a.hidePw : a.showPw} aria-pressed={show}>
-              {show ? <EyeOff strokeWidth={1.75} aria-hidden="true" /> : <Eye strokeWidth={1.75} aria-hidden="true" />}
+              {show ? <EyeOff size={22} strokeWidth={1.75} aria-hidden="true" /> : <Eye size={22} strokeWidth={1.75} aria-hidden="true" />}
             </button>
           )}
         </div>
@@ -85,9 +85,9 @@ export default function Auth({ mode }) {
           ) : (
             <form onSubmit={submit} noValidate>
               {mode === 'register' && <F k="name" label={a.name} icon={User} autoComplete="name" />}
-              {!['reset', 'verify'].includes(mode) && <F k="email" label={a.email} type="email" icon={Mail} autoComplete="email" />}
-              {['login', 'register', 'reset'].includes(mode) && <F k="password" label={a.password} type="password" icon={LockKeyhole} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />}
-              {['register', 'reset'].includes(mode) && <F k="confirm" label={a.confirm} type="password" icon={LockKeyhole} autoComplete="new-password" />}
+              {!['reset', 'verify'].includes(mode) && <F k="email" label={a.email} type="email" dir="ltr" icon={Mail} autoComplete="email" />}
+              {['login', 'register', 'reset'].includes(mode) && <F k="password" label={a.password} type="password" dir="ltr" icon={LockKeyhole} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />}
+              {['register', 'reset'].includes(mode) && <F k="confirm" label={a.confirm} type="password" dir="ltr" icon={LockKeyhole} autoComplete="new-password" />}
               {mode === 'verify' && <F k="code" label={a.code} dir="ltr" icon={KeyRound} autoComplete="one-time-code" />}
 
               {mode === 'login' && (
@@ -97,7 +97,7 @@ export default function Auth({ mode }) {
                 </div>
               )}
 
-              <button type="submit" className="au-btn"><span>{submitLabel}</span><ArrowRight strokeWidth={1.75} className="au-btn__i" aria-hidden="true" /></button>
+              <button type="submit" className="au-btn"><span>{submitLabel}</span><ArrowRight size={22} strokeWidth={1.75} className="au-btn__i" aria-hidden="true" /></button>
             </form>
           )}
 
@@ -105,8 +105,8 @@ export default function Auth({ mode }) {
             <>
               <div className="au__or"><span>{a.or}</span></div>
               <div className="au__social">
-                <button type="button" className="au-soc" onClick={social('Google')} aria-label={`${a.social} Google`}><Google /></button>
                 <button type="button" className="au-soc" onClick={social('Microsoft')} aria-label={`${a.social} Microsoft`}><Microsoft /></button>
+                <button type="button" className="au-soc" onClick={social('Google')} aria-label={`${a.social} Google`}><Google /></button>
               </div>
             </>
           )}
@@ -118,13 +118,11 @@ export default function Auth({ mode }) {
       </div>
 
       <aside className="au__art" aria-label="FinRisk AI">
+        <img className="au__scene" src={asset('images/brand/auth-scene.jpg')} alt="" width="1024" height="1024" />
         <div className="au__brand">
           <img className="au__logo" src={asset('images/brand/auth-logo.png')} alt="" width="375" height="349" />
           <p className="au__name">FinRisk AI</p>
           <p className="au__slogan">{t.brand.slogan}</p>
-        </div>
-        <div className="au__stage" aria-hidden="true">
-          <img className="au__scene" src={asset('images/brand/auth-scene.jpg')} alt="" width="1024" height="1024" />
         </div>
       </aside>
     </section>

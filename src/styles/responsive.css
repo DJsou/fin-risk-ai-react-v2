@@ -1,0 +1,31 @@
+/* Responsive safety layer: one identity on every screen, no horizontal scroll, no distorted media.
+   It only adds guards; it never changes colours, type or component looks. */
+html, body { max-width: 100%; }   /* no overflow rule on html: it would stop the body overflow from reaching the viewport and break the sticky header */
+#root { min-width: 0; }
+:where(img, video, canvas) { max-width: 100%; height: auto; }
+svg { max-width: 100%; }
+:where(img[width][height]) { height: auto; }          /* width/height attributes only reserve the aspect ratio; component CSS still wins */
+.recharts-responsive-container, .recharts-wrapper { max-width: 100%; }
+:where(h1, h2, h3, h4, p, li, a, td, th) { overflow-wrap: anywhere; }
+:where(table) { max-width: 100%; }
+:where(input, select, textarea) { max-width: 100%; font-size: max(16px, 1em); }   /* 16px+ stops iOS zoom-on-focus */
+:where(button, a, summary, [role='button']) { touch-action: manipulation; }
+
+/* app + onboarding (not the public site): fixed readable root size instead of the width-scaled one */
+html.app-root { font-size: 16px; }
+@media (max-width: 480px) { html.app-root { font-size: 15px; } }
+html.app-root main { min-width: 0; }
+html.app-root header h1 { min-width: 0; }
+html.app-root header { flex-wrap: nowrap; min-width: 0; }
+html.app-root header > div:last-child { flex-shrink: 0; min-width: 0; }
+@media (max-width: 400px) { html.app-root header .rounded-full.px-3 { padding-inline: .6rem; } html.app-root header svg.me-1 { display: none; } }
+html.app-root .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+
+/* public site: keep the very wide screens centred and the very narrow ones breathing */
+@media (min-width: 1921px) { .w-wrap { max-width: 90rem; } }
+@media (max-width: 360px) {
+  .w-wrap { padding-inline: 1rem; }
+  .w-btn { padding-inline: 1.2rem; white-space: normal; }
+  .w-sheet__more { grid-template-columns: 1fr; }
+  .w-pages__panel { grid-template-columns: 1fr; }
+}

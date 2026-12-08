@@ -22,10 +22,10 @@ export default {
   },
   trusted: { title: 'La confiance d\'organisations tournées vers l\'avenir', sub: 'Marques fictives affichées à titre d\'illustration.' },
   stats: [
-    { value: 50, prefix: '+', label: 'Institutions partenaires' },
-    { value: 15, prefix: '+', label: 'Types de risques' },
-    { value: 98, prefix: '+', suffix: '%', label: 'Précision des prévisions' },
-    { value: 24, suffix: '/7', label: 'Surveillance continue' },
+    { value: 24, suffix: '/7', label: 'Surveillance continue', desc: 'Suivi permanent de tous les indicateurs de risque' },
+    { value: 15, suffix: '+', label: 'Types de risques', desc: 'Couverture complète des risques de marché, de crédit, de liquidité et opérationnels' },
+    { value: 50, suffix: '+', label: 'Institutions partenaires', desc: "Des institutions financières qui s'appuient sur la plateforme au quotidien" },
+    { value: 98, suffix: '%+', label: 'Précision des prévisions', desc: "Analyse des risques financiers grâce à l'intelligence artificielle" },
   ],
   cap: {
     kicker: 'Fonctionnalités de la plateforme',

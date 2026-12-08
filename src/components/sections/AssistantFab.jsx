@@ -55,7 +55,10 @@ export default function AssistantFab() {
         </form>
       </div>
       <button type="button" className="w-bot" onClick={() => setOpen((o) => !o)} aria-label={open ? t.close : t.open} aria-expanded={open}>
-        <img src={asset('images/brand/robot.png')} alt="" className="w-bot__robot" width="492" height="623" />
+        <span className="w-bot__robot" aria-hidden="true">
+          <img src={asset('images/brand/robot-body.png')} alt="" className="w-bot__body" width="492" height="623" />
+          <img src={asset('images/brand/robot-arm.png')} alt="" className="w-bot__arm" width="492" height="623" />
+        </span>
       </button>
       {open && <button type="button" className="w-bot__x" onClick={() => setOpen(false)} aria-label={t.close}><X size={20} /></button>}
     </div>
