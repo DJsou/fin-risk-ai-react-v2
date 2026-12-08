@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import Brand from '../art/Brand';
@@ -49,7 +49,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`w w-nav w-nav--single-row${scrolled ? ' w-nav--solid' : ''}`}>
+      <header className={`w w-nav w-nav--single-row${scrolled ? ' w-nav--solid' : ''}${onHome ? ' w-nav--over' : ''}`}>
         <div className="w-wrap w-nav__bar">
 
           <Link
@@ -58,7 +58,7 @@ export default function Navbar() {
             onClick={go('top')}
             aria-label="Fin Risk AI"
           >
-            <Brand mark="#C79A3F" />
+            <Brand />
           </Link>
 
           <nav className="w-nav__links" aria-label="Primary">
@@ -75,11 +75,10 @@ export default function Navbar() {
                 {t.nav[key]}
               </a>
             ))}
-
-            <PagesMenu />
           </nav>
 
           <div className="w-nav__actions">
+            <PagesMenu />
             <LanguageSwitcher />
 
             <Link to="/login" className="w-nav__login">
@@ -112,7 +111,7 @@ export default function Navbar() {
           <div className="w-wrap">
 
             <div className="w-sheet__top">
-              <Brand mark="#C79A3F" tagline={false} />
+              <Brand tagline={false} />
 
               <button
                 type="button"

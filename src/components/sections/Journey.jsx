@@ -1,11 +1,12 @@
-﻿import SectionHeading from '../ui/SectionHeading';
+import { asset } from '../../utils/asset';
+import SectionHeading from '../ui/SectionHeading';
 import Reveal from '../ui/Reveal';
 import { useT } from '../../i18n';
 
 const PHOTOS = [
-  [import.meta.env.BASE_URL + 'images/working-session.jpg', 'session', '58% 50%'],
-  [import.meta.env.BASE_URL + 'images/analyst-tablet.jpg', 'tablet', '50% 40%'],
-  [import.meta.env.BASE_URL + 'images/boardroom.jpg', 'board', '28% 50%'],
+  [asset('images/working-session.jpg'), 'session', '58% 50%'],
+  [asset('images/analyst-tablet.jpg'), 'tablet', '50% 40%'],
+  [asset('images/boardroom.jpg'), 'board', '28% 50%'],
 ];
 
 /** Three steps, each led by a real photo. */
@@ -30,5 +31,3 @@ export default function Journey() {
     </section>
   );
 }
-
-

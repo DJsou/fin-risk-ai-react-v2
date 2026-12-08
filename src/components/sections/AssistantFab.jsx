@@ -1,10 +1,10 @@
+import { asset } from '../../utils/asset';
 import { useEffect, useRef, useState } from 'react';
 import { Send, X } from 'lucide-react';
-import Robot from '../art/Robot';
 import { useT } from '../../i18n';
 import { cn } from '../../utils/cn';
 
-/** Floating AI assistant. Responses are canned (simulated), with a short typing delay. Opens and closes instantly. */
+/** Floating AI assistant with the Fin Risk AI robot. Responses are canned (simulated), with a short typing delay. */
 export default function AssistantFab() {
   const t = useT().assistant;
   const [open, setOpen] = useState(false);
@@ -35,9 +35,8 @@ export default function AssistantFab() {
   return (
     <div className={cn('w w-assist', open && 'is-open')}>
       <div className="w-chat" hidden={!open} role="dialog" aria-label={t.title}>
-        <Robot variant="full" mood="happy" className="w-chat__robot" />
         <div className="w-chat__head">
-          <Robot variant="head" className="w-chat__avatar" />
+          <img src={asset('images/brand/robot-head.png')} alt="" className="w-chat__avatar" width="256" height="256" />
           <div><b>{t.title}</b><small>{t.sub}</small></div>
           <button type="button" className="w-chat__x" onClick={() => setOpen(false)} aria-label={t.close}><X size={18} /></button>
         </div>
@@ -56,8 +55,9 @@ export default function AssistantFab() {
         </form>
       </div>
       <button type="button" className="w-bot" onClick={() => setOpen((o) => !o)} aria-label={open ? t.close : t.open} aria-expanded={open}>
-        {open ? <X size={24} /> : <Robot variant="head" className="w-bot__robot" />}
+        <img src={asset('images/brand/robot.png')} alt="" className="w-bot__robot" width="492" height="623" />
       </button>
+      {open && <button type="button" className="w-bot__x" onClick={() => setOpen(false)} aria-label={t.close}><X size={20} /></button>}
     </div>
   );
 }

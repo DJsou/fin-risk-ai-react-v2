@@ -35,9 +35,9 @@ function Skyline({ variant = 'near', className = '', style }) {
     <svg className={className} style={style} viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`b-${variant}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={near ? '#00D6A0' : '#0b6b58'} />
-          <stop offset=".5" stopColor={near ? '#0f3563' : '#0B2547'} />
-          <stop offset="1" stopColor="#061A33" />
+          <stop offset="0" stopColor={near ? '#34B887' : '#0F6347'} />
+          <stop offset=".5" stopColor={near ? '#0f3563' : '#0B4A36'} />
+          <stop offset="1" stopColor="#052A1E" />
         </linearGradient>
       </defs>
       {city.map((b, i) => {

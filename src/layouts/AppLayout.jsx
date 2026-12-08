@@ -12,7 +12,7 @@ export default function AppLayout({ admin }) {
   if (!user) return <Navigate to="/login" replace state={{ from: loc.pathname }} />;
   if (admin && user.role !== 'platform') return <Navigate to="/app" replace />;
   if (!admin && user.role === 'platform') return <Navigate to="/admin" replace />;
-  const link = ({ isActive }) => `block rounded-lg px-3 py-1.5 text-sm ${isActive ? 'bg-brand-500/20 font-bold text-brand-300' : 'text-white/70 hover:bg-white/10'}`;
+  const link = ({ isActive }) => `block rounded-lg px-3 py-1.5 text-sm ${isActive ? 'bg-white/10 font-bold text-gold-light' : 'text-white/70 hover:bg-white/10'}`;
   const cur = admin ? ADMIN_PAGES.find((p) => loc.pathname === `/admin${p.path ? `/${p.path}` : ''}`)?.label : ORG_MODULES.flatMap((g) => g.pages.map((p) => ({ ...p, g }))).find((p) => loc.pathname === `/app/${p.g.key}/${p.path}`) ;
   const title = admin ? cur : cur ? { ar: `${cur.g.label.ar} — ${cur.label.ar}`, en: `${cur.g.label.en} — ${cur.label.en}` } : DASH.label;
   const nav = (
@@ -25,14 +25,14 @@ export default function AppLayout({ admin }) {
     </nav>
   );
   return (
-    <div className="flex min-h-screen bg-slate-100 text-brand-900">
-      <aside className={`fixed inset-y-0 start-0 z-40 w-72 overflow-y-auto bg-ink-900 text-white transition-transform lg:static lg:translate-x-0 ${open ? 'translate-x-0' : 'ltr:-translate-x-full rtl:translate-x-full'}`}><div className="p-4"><Link to="/"><Logo className="h-8" subtitle={false} /></Link></div>{nav}</aside>
+    <div className="flex min-h-screen bg-brand-50 text-brand-900">
+      <aside className={`fixed inset-y-0 start-0 z-40 w-72 overflow-y-auto bg-ink-900 text-white transition-transform lg:static lg:!translate-x-0 ${open ? 'translate-x-0' : 'ltr:-translate-x-full rtl:translate-x-full'}`}><div className="p-4"><Link to="/"><Logo className="h-8" subtitle={false} /></Link></div>{nav}</aside>
       {open && <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => setOpen(false)} />}
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur no-print">
           <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="menu">{open ? <X /> : <Menu />}</button>
           <h1 className="truncate text-lg font-extrabold">{L(title)}</h1>
-          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-700">DEMO</span>
+          <span className="rounded-full bg-gold-tint px-2 py-0.5 text-[11px] font-bold text-gold-text">DEMO</span>
           <div className="ms-auto flex items-center gap-2 text-sm"><span className="hidden rounded-full bg-brand-100 px-3 py-1 font-semibold sm:inline">{L(ROLES[user.role])}</span><button onClick={toggle} className="rounded-full border border-slate-300 p-2" aria-label="language"><Languages size={15} /></button><button onClick={logout} className="rounded-full border border-slate-300 px-3 py-1.5 font-semibold"><LogOut size={14} className="me-1 inline" />{w('logout')}</button></div>
         </header>
         <main className="p-4 lg:p-6"><Outlet /></main>

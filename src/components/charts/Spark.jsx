@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 /** Lightweight SVG sparkline (no chart library needed in the hero). */
-export default function Spark({ data, color = '#00D6A0', height = 36, className }) {
+export default function Spark({ data, color = '#1A9B6C', height = 36, className }) {
   const id = useId().replace(/:/g, '');
   const W = 120, lo = Math.min(...data), hi = Math.max(...data);
   const pts = data.map((v, i) => [(i / (data.length - 1)) * W, height - 4 - ((v - lo) / (hi - lo || 1)) * (height - 10)]);

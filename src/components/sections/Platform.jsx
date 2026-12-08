@@ -1,4 +1,5 @@
-﻿import { Link } from 'react-router-dom';
+import { asset } from '../../utils/asset';
+import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import Btn from '../ui/Btn';
 import Reveal from '../ui/Reveal';
@@ -21,11 +22,10 @@ export default function Platform() {
           <Btn as={Link} to="/platform">{p.cta}</Btn>
         </Reveal>
         <Reveal as="figure" className="w-photo w-photo--wide">
-          <img src={import.meta.env.BASE_URL + "images/trading-desk.jpg"} alt={t.photos.desk} loading="lazy" />
+          <img src={asset('images/trading-desk.jpg')} alt={t.photos.desk} loading="lazy" />
           <figcaption className="w-note"><b>{p.badgeValue}</b><span>{p.badgeText}</span></figcaption>
         </Reveal>
       </div>
     </section>
   );
 }
-

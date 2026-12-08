@@ -2,28 +2,33 @@
    Colors mirror tailwind.config.js; use the Tailwind classes in components, these variables in raw CSS. */
 :root {
   /* palette */
-  --c-navy: #061A33;
-  --c-navy-dark: #0B2547;
-  --c-emerald: #00D6A0;
-  --c-neon: #20E6CF;
+  --c-forest: #073326;
+  --c-forest-dark: #052A1E;
+  --c-forest-mid: #0B4A36;
+  --c-green: #1A9B6C;
+  --c-green-text: #0F6347;
+  --c-green-tint: #DDF3E8;
+  --c-gold: #D4A537;
+  --c-gold-hover: #C0922B;
+  --c-gold-on: #2A1D04;
   --c-white: #FFFFFF;
-  --c-paper: #F4F8FC;
-  --c-text: #142B46;
+  --c-paper: #F3FAF6;
+  --c-text: #0A2E22;
   /* semantic (data colours stay readable on dark and light) */
   --c-warn: #f5b84b;
   --c-danger: #ef5a5a;
-  --c-info: #4f9bff;
+  --c-info: #3B82C4;
   /* gradients */
-  --g-accent: linear-gradient(180deg, #20E6CF 0%, #00D6A0 100%);
-  --g-hero: radial-gradient(120% 90% at 70% 0%, #12396d 0%, #0B2547 42%, #061A33 100%);
+  --g-accent: linear-gradient(180deg, #E6BD55 0%, #D4A537 100%);
+  --g-hero: radial-gradient(120% 90% at 70% 0%, #0F6347 0%, #0B4A36 42%, #052A1E 100%);
   /* radii */
   --r-sm: 12px; --r-md: 20px; --r-lg: 28px; --r-pill: 999px;
   /* spacing rhythm (section padding) */
   --s-section: clamp(5rem, 9vw, 8rem);
   /* elevation */
-  --e-card: 0 1px 2px rgba(6,26,51,.06), 0 14px 40px -12px rgba(6,26,51,.2);
-  --e-float: 0 30px 80px -24px rgba(6,26,51,.55);
-  --e-glow: 0 0 60px -10px rgba(0,214,160,.55);
+  --e-card: 0 1px 2px rgba(5,42,30,.06), 0 14px 40px -12px rgba(5,42,30,.18);
+  --e-float: 0 30px 80px -24px rgba(5,42,30,.55);
+  --e-glow: 0 0 60px -10px rgba(26,155,108,.5);
   /* motion */
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);

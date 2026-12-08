@@ -24,7 +24,7 @@ export function AppProvider({ children }) {
     <Ctx.Provider value={{ user, login, logout, toast, can }}>
       {children}
       <div className="fixed bottom-4 end-4 z-[200] flex flex-col gap-2" role="status">
-        {toasts.map((x) => <div key={x.id} className={`rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl ${x.type === 'err' ? 'bg-red-600 text-white' : 'bg-brand-500 text-[#03231f]'}`}>{x.msg}</div>)}
+        {toasts.map((x) => <div key={x.id} className={`rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl ${x.type === 'err' ? 'bg-red-600 text-white' : 'bg-brand-700 text-white'}`}>{x.msg}</div>)}
       </div>
     </Ctx.Provider>
   );

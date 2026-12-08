@@ -24,15 +24,15 @@ export default function RiskTrendChart({ months, names, height = 240 }) {
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
           <defs>
-            <linearGradient id="gRes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#00D6A0" stopOpacity=".35" /><stop offset="1" stopColor="#00D6A0" stopOpacity="0" /></linearGradient>
-            <linearGradient id="gTot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4f9bff" stopOpacity=".3" /><stop offset="1" stopColor="#4f9bff" stopOpacity="0" /></linearGradient>
+            <linearGradient id="gRes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1A9B6C" stopOpacity=".35" /><stop offset="1" stopColor="#1A9B6C" stopOpacity="0" /></linearGradient>
+            <linearGradient id="gTot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D4A537" stopOpacity=".3" /><stop offset="1" stopColor="#D4A537" stopOpacity="0" /></linearGradient>
           </defs>
           <CartesianGrid stroke="#e6eeea" vertical={false} />
           <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#6a7f76' }} axisLine={false} tickLine={false} reversed={isRtl} />
           <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: '#6a7f76' }} axisLine={false} tickLine={false} orientation={isRtl ? 'right' : 'left'} />
-          <Tooltip content={<Tip names={names} />} cursor={{ stroke: '#00D6A0', strokeDasharray: '3 4' }} />
-          <Area type="monotone" dataKey="residual" stroke="#00D6A0" strokeWidth={2.6} fill="url(#gRes)" animationDuration={1600} />
-          <Area type="monotone" dataKey="total" stroke="#4f9bff" strokeWidth={2.6} fill="url(#gTot)" animationDuration={1900} />
+          <Tooltip content={<Tip names={names} />} cursor={{ stroke: '#1A9B6C', strokeDasharray: '3 4' }} />
+          <Area type="monotone" dataKey="residual" stroke="#1A9B6C" strokeWidth={2.6} fill="url(#gRes)" animationDuration={1600} />
+          <Area type="monotone" dataKey="total" stroke="#D4A537" strokeWidth={2.6} fill="url(#gTot)" animationDuration={1900} />
         </AreaChart>
       </ResponsiveContainer>
     </div>

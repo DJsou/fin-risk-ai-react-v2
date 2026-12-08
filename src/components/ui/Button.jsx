@@ -1,7 +1,7 @@
 import { cn } from '../../utils/cn';
 
 const variants = {
-  accent: 'bg-accent-grad text-[#03231f] shadow-accent hover:shadow-[0_14px_36px_-8px_rgba(0,214,160,.75)] hover:-translate-y-0.5',
+  accent: 'bg-accent-grad text-gold-on shadow-accent hover:shadow-[0_14px_32px_-8px_rgba(212,165,55,.75)] hover:-translate-y-0.5',
   ghost: 'border border-white/50 bg-white/5 text-white hover:bg-white/15 backdrop-blur',
   dark: 'bg-brand-800 text-white hover:bg-brand-700 hover:-translate-y-0.5',
   outline: 'border border-brand-800 text-brand-800 hover:bg-brand-800 hover:text-white',

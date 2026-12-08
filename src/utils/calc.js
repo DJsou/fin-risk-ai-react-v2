@@ -2,7 +2,7 @@
 export const score = (p, i) => p * i;
 export const residual = (r) => Math.round(r.p * r.i * (1 - r.ctrl / 100) * 10) / 10;
 export const level = (s) => (s >= 15 ? 'critical' : s >= 10 ? 'high' : s >= 5 ? 'medium' : 'low');
-export const LEVEL_COLOR = { critical: '#ef4444', high: '#f59e0b', medium: '#4f9bff', low: '#19d3a8' };
+export const LEVEL_COLOR = { critical: '#ef4444', high: '#f59e0b', medium: '#4f9bff', low: '#1A9B6C' };
 export const sum = (a) => a.reduce((x, y) => x + y, 0);
 export const avg = (a) => (a.length ? sum(a) / a.length : 0);
 export const pct = (n, d) => (d ? Math.round((n / d) * 1000) / 10 : 0);

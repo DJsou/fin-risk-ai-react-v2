@@ -1,23 +1,38 @@
+import { asset } from '../../utils/asset';
 import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import Logo from '../../components/art/Logo';
-import Skyline from '../../components/art/Skyline';
-import { ROLES, useApp, useL, useW } from '../../app/ctx';
-import { useLang } from '../../i18n';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, User, KeyRound } from 'lucide-react';
+import { useApp, useW } from '../../app/ctx';
+import { useLang, useT } from '../../i18n';
 import { log } from '../../services/store';
 
+/* Titles and helper lines per screen, as "AR|EN". Sign-in uses the wording from the design (see i18n auth.*). */
 const T = {
-  login: ['تسجيل الدخول|Sign in', 'دخول تجريبي حسب الدور (بيانات DEMO)|Role-based demo sign-in (DEMO data)'], register: ['إنشاء حساب|Create account', 'حساب تجريبي — لا يتم إرسال بيانات|Demo account — nothing is sent'],
-  forgot: ['نسيت كلمة المرور|Forgot password', 'سنعرض رابط إعادة تعيين تجريبي|We will show a simulated reset link'], reset: ['إعادة تعيين كلمة المرور|Reset password', 'اختر كلمة مرور جديدة|Choose a new password'], verify: ['تأكيد البريد|Verify email', 'أدخل الرمز المرسل (تجريبي: 123456)|Enter the code (demo: 123456)'],
+  login: ['تسجيل الدخول|Sign in', 'دخول تجريبي حسب الدور (بيانات DEMO)|Role-based demo sign-in (DEMO data)'],
+  register: ['إنشاء حساب جديد|Create a new account', 'حساب تجريبي — لا يتم إرسال بيانات|Demo account — nothing is sent'],
+  forgot: ['نسيت كلمة المرور|Forgot password', 'سنعرض رابط إعادة تعيين تجريبي|We will show a simulated reset link'],
+  reset: ['إعادة تعيين كلمة المرور|Reset password', 'اختر كلمة مرور جديدة|Choose a new password'],
+  verify: ['تأكيد البريد|Verify email', 'أدخل الرمز المرسل (تجريبي: 123456)|Enter the code (demo: 123456)'],
 };
-const tx = (s, i, lang) => s.split('|')[lang === 'ar' ? 0 : 1];
+const tx = (s, lang) => s.split('|')[lang === 'ar' ? 0 : 1];
 const DEMO_USERS = { admin: 'admin@demo-org.test', manager: 'manager@demo-org.test', viewer: 'viewer@demo-org.test', platform: 'platform@demo.test' };
-const cls = 'mt-1 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white outline-none placeholder:text-white/40 focus:border-brand-400';
 
+const Google = () => (
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h5.9a5.05 5.05 0 0 1-2.19 3.31v2.75h3.54c2.07-1.91 3.25-4.72 3.25-8.09z" /><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.54-2.75c-.98.66-2.24 1.05-3.74 1.05-2.88 0-5.31-1.95-6.18-4.56H2.16v2.84A11 11 0 0 0 12 23z" /><path fill="#FBBC05" d="M5.82 14.08A6.6 6.6 0 0 1 5.47 12c0-.72.13-1.42.35-2.08V7.08H2.16A11 11 0 0 0 1 12c0 1.77.43 3.45 1.16 4.92l3.66-2.84z" /><path fill="#EA4335" d="M12 5.38c1.62 0 3.07.56 4.21 1.65l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.16 7.08l3.66 2.84C6.69 7.33 9.12 5.38 12 5.38z" /></svg>
+);
+const Microsoft = () => (
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022" /><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00" /><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF" /><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900" /></svg>
+);
+
+/** Shared split screen for sign-in, register and the password / verification steps. Simulated: no real authentication. */
 export default function Auth({ mode }) {
-  const { lang } = useLang(); const w = useW(); const L = useL(); const { login, toast } = useApp(); const nav = useNavigate(); const [sp] = useSearchParams();
-  const [v, setV] = useState({ email: '', password: '', confirm: '', name: '', code: '' }); const [err, setErr] = useState({}); const [sent, setSent] = useState(false);
+  const { lang } = useLang(); const t = useT(); const a = t.auth; const w = useW();
+  const { login, toast } = useApp(); const nav = useNavigate();
+  const [v, setV] = useState({ email: '', password: '', confirm: '', name: '', code: '' });
+  const [err, setErr] = useState({}); const [sent, setSent] = useState(false);
+  const [show, setShow] = useState(false); const [remember, setRemember] = useState(false);
   const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
+
   const submit = (e) => {
     e.preventDefault(); const er = {};
     if (mode !== 'reset' && mode !== 'verify' && !/^\S+@\S+\.\S+$/.test(v.email)) er.email = w('invalidEmail');
@@ -32,25 +47,86 @@ export default function Auth({ mode }) {
     else if (mode === 'reset') { toast(w('saved')); nav('/login'); }
     else nav('/onboarding/organization');
   };
-  const quick = (role) => { login(role, DEMO_USERS[role]); nav(role === 'platform' ? '/admin' : '/app'); };
-  const F = ({ k, label, type = 'text', dir }) => <label className="mt-4 block text-sm font-semibold">{label}<input type={type} value={v[k]} onChange={set(k)} dir={dir} className={cls} />{err[k] && <span className="text-xs text-red-300">{err[k]}</span>}</label>;
-  return (
-    <section className="relative isolate grid min-h-screen place-items-center overflow-hidden bg-gradient-to-b from-brand-800 to-ink-950 px-5 py-24">
-      <Skyline variant="near" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/3 w-full opacity-40" />
-      <div className="glass-dark w-full max-w-md rounded-[28px] p-8"><Link to="/"><Logo className="h-9" subtitle={false} /></Link>
-        <h1 className="mt-5 text-3xl font-extrabold">{tx(T[mode][0], 0, lang)}</h1><p className="mt-1 text-sm text-white/70">{tx(T[mode][1], 0, lang)}</p>
-        {sent ? <p className="mt-6 rounded-xl bg-brand-500/10 p-4 text-sm text-brand-300">{lang === 'ar' ? 'رابط تجريبي:' : 'Simulated link:'} <Link className="underline" to="/reset-password">/reset-password</Link></p> : (
-          <form onSubmit={submit} noValidate>
-            {mode === 'register' && <F k="name" label={lang === 'ar' ? 'الاسم' : 'Full name'} />}
-            {!['reset', 'verify'].includes(mode) && <F k="email" label={w('email')} type="email" dir="ltr" />}
-            {['login', 'register', 'reset'].includes(mode) && <F k="password" label={w('password')} type="password" dir="ltr" />}
-            {['register', 'reset'].includes(mode) && <F k="confirm" label={lang === 'ar' ? 'تأكيد كلمة المرور' : 'Confirm password'} type="password" dir="ltr" />}
-            {mode === 'verify' && <F k="code" label={lang === 'ar' ? 'الرمز' : 'Code'} dir="ltr" />}
-            <button className="mt-6 w-full rounded-full bg-accent-grad py-3 font-bold text-[#03231f]">{tx(T[mode][0], 0, lang)}</button>
-          </form>)}
-        {mode === 'login' && <div className="mt-5"><p className="mb-2 text-xs text-white/60">{lang === 'ar' ? 'دخول سريع (DEMO):' : 'Quick demo sign-in:'}</p><div className="grid grid-cols-2 gap-2">{Object.keys(ROLES).map((r) => <button key={r} onClick={() => quick(r)} className="rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-xs font-bold hover:bg-white/15">{L(ROLES[r])}</button>)}</div>{sp.get('plan') && <p className="mt-3 text-xs text-brand-300">Plan: {sp.get('plan')}</p>}</div>}
-        <div className="mt-5 flex flex-wrap gap-4 text-sm text-white/70">{mode !== 'login' && <Link to="/login" className="underline">{lang === 'ar' ? 'دخول' : 'Sign in'}</Link>}{mode === 'login' && <><Link to="/register" className="underline">{lang === 'ar' ? 'حساب جديد' : 'Register'}</Link><Link to="/forgot-password" className="underline">{lang === 'ar' ? 'نسيت كلمة المرور؟' : 'Forgot password?'}</Link></>}</div>
+
+  /* one field: icon at the start, optional control (show/hide password) at the end, label kept for screen readers */
+  const F = ({ k, label, type = 'text', dir, icon: Icon, autoComplete }) => {
+    const isPw = type === 'password';
+    return (
+      <div className="au-field">
+        <label className="au-sr" htmlFor={`au-${k}`}>{label}</label>
+        <div className={`au-input${err[k] ? ' has-error' : ''}`}>
+          <Icon strokeWidth={1.75} className="au-input__icon" aria-hidden="true" />
+          <input id={`au-${k}`} type={isPw && show ? 'text' : type} value={v[k]} onChange={set(k)} dir={dir} placeholder={label} autoComplete={autoComplete} aria-invalid={err[k] ? 'true' : undefined} aria-describedby={err[k] ? `au-${k}-e` : undefined} />
+          {isPw && (
+            <button type="button" className="au-input__eye" onClick={() => setShow((s) => !s)} aria-label={show ? a.hidePw : a.showPw} aria-pressed={show}>
+              {show ? <EyeOff strokeWidth={1.75} aria-hidden="true" /> : <Eye strokeWidth={1.75} aria-hidden="true" />}
+            </button>
+          )}
+        </div>
+        {err[k] && <span id={`au-${k}-e`} className="au-err" role="alert">{err[k]}</span>}
       </div>
+    );
+  };
+
+  const title = mode === 'login' ? a.welcome : tx(T[mode][0], lang);
+  const sub = mode === 'login' ? a.sub : tx(T[mode][1], lang);
+  const submitLabel = mode === 'login' ? a.submit : tx(T[mode][0], lang);
+  const social = (name) => () => toast(`${name}: ${a.demoSocial}`);
+
+  return (
+    <section className="au">
+      <div className="au__form">
+        <div className="au__card">
+          <h1 className="au__title">{title}{mode === 'login' && <span aria-hidden="true"> 👋</span>}</h1>
+          <p className="au__sub">{sub}</p>
+
+          {sent ? (
+            <p className="au__note">{lang === 'ar' ? 'رابط تجريبي:' : 'Simulated link:'} <Link to="/reset-password">/reset-password</Link></p>
+          ) : (
+            <form onSubmit={submit} noValidate>
+              {mode === 'register' && <F k="name" label={a.name} icon={User} autoComplete="name" />}
+              {!['reset', 'verify'].includes(mode) && <F k="email" label={a.email} type="email" icon={Mail} autoComplete="email" />}
+              {['login', 'register', 'reset'].includes(mode) && <F k="password" label={a.password} type="password" icon={LockKeyhole} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />}
+              {['register', 'reset'].includes(mode) && <F k="confirm" label={a.confirm} type="password" icon={LockKeyhole} autoComplete="new-password" />}
+              {mode === 'verify' && <F k="code" label={a.code} dir="ltr" icon={KeyRound} autoComplete="one-time-code" />}
+
+              {mode === 'login' && (
+                <div className="au__row">
+                  <label className="au-check"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /><span>{a.remember}</span></label>
+                  <Link to="/forgot-password" className="au__link">{a.forgot}</Link>
+                </div>
+              )}
+
+              <button type="submit" className="au-btn"><span>{submitLabel}</span><ArrowRight strokeWidth={1.75} className="au-btn__i" aria-hidden="true" /></button>
+            </form>
+          )}
+
+          {mode === 'login' && (
+            <>
+              <div className="au__or"><span>{a.or}</span></div>
+              <div className="au__social">
+                <button type="button" className="au-soc" onClick={social('Google')} aria-label={`${a.social} Google`}><Google /></button>
+                <button type="button" className="au-soc" onClick={social('Microsoft')} aria-label={`${a.social} Microsoft`}><Microsoft /></button>
+              </div>
+            </>
+          )}
+
+          <p className="au__switch">
+            {mode === 'login' ? <>{a.noAccount} <Link to="/register">{a.create}</Link></> : <>{a.haveAccount} <Link to="/login">{a.signIn}</Link></>}
+          </p>
+        </div>
+      </div>
+
+      <aside className="au__art" aria-label="FinRisk AI">
+        <div className="au__brand">
+          <img className="au__logo" src={asset('images/brand/auth-logo.png')} alt="" width="375" height="349" />
+          <p className="au__name">FinRisk AI</p>
+          <p className="au__slogan">{t.brand.slogan}</p>
+        </div>
+        <div className="au__stage" aria-hidden="true">
+          <img className="au__scene" src={asset('images/brand/auth-scene.jpg')} alt="" width="1024" height="1024" />
+        </div>
+      </aside>
     </section>
   );
 }

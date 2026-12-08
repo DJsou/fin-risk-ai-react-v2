@@ -8,15 +8,15 @@ export const TREND = [
   { m: 5, total: 58, residual: 71 },
 ];
 export const MIX = [
-  { key: 0, value: 38, color: '#19d3a8' },
-  { key: 1, value: 27, color: '#4f9bff' },
+  { key: 0, value: 38, color: '#1A9B6C' },
+  { key: 1, value: 27, color: '#D4A537' },
   { key: 2, value: 21, color: '#f5b84b' },
   { key: 3, value: 14, color: '#ef5a5a' },
 ];
 export const KPIS = [
-  { key: 'perf', value: '+12.5%', trend: 'up', spark: [3, 4, 4, 6, 5, 8, 9], color: '#19d3a8' },
+  { key: 'perf', value: '+12.5%', trend: 'up', spark: [3, 4, 4, 6, 5, 8, 9], color: '#1A9B6C' },
   { key: 'critical', value: '3', trend: 'down', spark: [9, 8, 8, 6, 5, 4, 3], color: '#ef5a5a' },
-  { key: 'total', value: '24', trend: 'up', spark: [14, 16, 15, 19, 20, 22, 24], color: '#4f9bff' },
+  { key: 'total', value: '24', trend: 'up', spark: [14, 16, 15, 19, 20, 22, 24], color: '#D4A537' },
   { key: 'exposure', value: '$2.4M', trend: 'up', spark: [5, 5, 6, 7, 6, 8, 9], color: '#f5b84b' },
 ];
 /** Risk matrix: rows = impact (high→low), cols = likelihood (low→high). Dots are demo risks. */

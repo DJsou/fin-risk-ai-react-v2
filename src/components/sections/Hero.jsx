@@ -1,46 +1,36 @@
-﻿import { Link } from 'react-router-dom';
+import { asset } from '../../utils/asset';
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Btn from '../ui/Btn';
-import Reveal from '../ui/Reveal';
 import { useT } from '../../i18n';
-import { scrollToId } from '../../utils/scroll';
 
-/** Headline line split into words; each word rises out of a mask (CSS stagger via --i). */
-function Line({ text, start }) {
-  return (
-    <span className="w-ttl" aria-hidden="true">
-      {text.split(' ').map((w, i) => (
-        <span className="w-ttl__w" key={i}><span style={{ '--i': start + i }}>{w}</span>{' '}</span>
-      ))}
-    </span>
-  );
-}
-
-/** One full-screen real photo. Text sits on a dark scrim at the bottom-start. No decoration, one fade-up. */
+/**
+ * Landing hero: one full-bleed background (public/images/brand/hero-bg.webp: glass towers, trees, the laptop with the
+ * risk dashboard and shield standing on the street table, and the green light wave) running behind the transparent header.
+ * The copy, the gold button and the stats card are live text on top.
+ */
 export default function Hero() {
   const t = useT();
   return (
     <section id="top" className="w w-hero">
-      <img className="w-hero__img" src={import.meta.env.BASE_URL + "images/hero-skyline.jpg"} alt={t.photos.skyline} fetchpriority="high" />
-      <div className="w-hero__shade" aria-hidden="true" />
-      <div className="w-wrap w-hero__inner">
-        <Reveal>
-          <span className="w-hero__tag">{t.hero.badge}</span>
-          <h1 className="w-hero__title" aria-label={`${t.hero.title1} ${t.hero.title2}`}>
-            <Line text={t.hero.title1} start={0} />
-            <em><Line text={t.hero.title2} start={t.hero.title1.split(' ').length} /></em>
-          </h1>
+      <div className="w-hero__bg" role="img" aria-label="FinRisk AI risk analytics dashboard on a laptop in front of glass towers">
+        <picture>
+          <source srcSet={asset('images/brand/hero-bg.webp')} type="image/webp" />
+          <img className="w-hero__layer" src={asset('images/brand/hero-bg.jpg')} alt="" width="1344" height="756" fetchpriority="high" />
+        </picture>
+      </div>
+      <div className="w-hero__grid">
+        <div className="w-hero__panel">
+          <h1><span>{t.hero.title1}</span><span>{t.hero.title2}</span></h1>
           <p>{t.hero.text}</p>
-          <div className="w-hero__cta">
-            <Btn as={Link} to="/login">{t.hero.cta1}<ArrowRight size={18} className="w-flip" aria-hidden="true" /></Btn>
-            <Btn variant="glass" onClick={() => scrollToId('features')}>{t.hero.cta2}</Btn>
-          </div>
-          <ul className="w-hero__points">
-            {t.hero.points.map((p) => <li key={p}>{p}</li>)}
-          </ul>
-        </Reveal>
+          <Btn as={Link} to="/login">{t.hero.cta1}<span className="w-hero__arrow" aria-hidden="true"><ArrowRight size={18} className="w-flip" /></span></Btn>
+        </div>
+      </div>
+      <div className="w-hero__stats">
+        <ul>
+          {t.hero.stats.map((s) => <li key={s.l}><b>{s.v}</b><span>{s.l}</span></li>)}
+        </ul>
       </div>
     </section>
   );
 }
-

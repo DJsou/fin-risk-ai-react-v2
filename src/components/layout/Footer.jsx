@@ -28,7 +28,7 @@ export default function Footer() {
     <footer id="contact" className="w w-foot">
       <div className="w-wrap w-foot__grid">
         <div>
-          <Brand mark="#E8C877" />
+          <Brand tone="light" />
           <p className="w-foot__tag">{t.tagline}</p>
           <div className="w-foot__social">
             {SOCIAL.map(([Icon, name]) => <a key={name} href="#" onClick={stop} aria-label={name}><Icon size={18} /></a>)}

@@ -4,30 +4,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        // ---- Approved Fin Risk AI palette (exact values) ----
-        navy: { DEFAULT: '#061A33', dark: '#0B2547' },   // Deep Navy / Dark Blue
-        emerald: '#00D6A0',                                // Emerald
-        neon: '#20E6CF',                                   // Neon Teal
-        paper: '#F4F8FC',                                  // Light Background
-        fg: '#142B46',                                     // Text on light surfaces
-        // ---- Legacy scales kept so every existing class keeps working; remapped onto the palette ----
-        // 950/900 = navy, 800 = navy lift, 700/600 = emerald shades for text on light (WCAG), 500 = emerald, 400 = neon teal, 100/50 = light tints
-        brand: { 950: '#061A33', 900: '#0B2547', 800: '#12335F', 700: '#008F6B', 600: '#00B88C', 500: '#00D6A0', 400: '#20E6CF', 300: '#7DF3E4', 100: '#D9F7F1', 50: '#F4F8FC' },
-        ink: { 950: '#061A33', 900: '#0B2547', 800: '#10305A' },
-        gold: { DEFAULT: '#C79A3F', hover: '#B98A2E', text: '#8A641B', tint: '#F5EBD2' },
-        warm: { bg: '#FBF8F3', sand: '#F3EDE1', line: '#E8E0D1', ink: '#1B1812', night: '#121722' },
-        accent: { 300: '#7DF3E4', 400: '#20E6CF', 500: '#00D6A0', 600: '#00B88C' },
+        // ---- Fin Risk AI palette: green + white, gold reserved for buttons and the logo mark ----
+        forest: { DEFAULT: '#073326', dark: '#052A1E', mid: '#0B4A36' },
+        navy: { DEFAULT: '#073326', dark: '#0B4A36' },
+        paper: '#F3FAF6',
+        fg: '#0A2E22',
+        // green scale (every existing brand-* / emerald-* / accent-* class keeps working)
+        brand: { 950: '#052A1E', 900: '#073326', 800: '#0B4A36', 700: '#0F6347', 600: '#138059', 500: '#1A9B6C', 400: '#34B887', 300: '#7ED4AE', 100: '#DDF3E8', 50: '#F3FAF6' },
+        ink: { 950: '#052A1E', 900: '#073326', 800: '#0B4A36' },
+        emerald: { DEFAULT: '#1A9B6C', 50: '#F3FAF6', 100: '#DDF3E8', 200: '#BDE8D3', 300: '#7ED4AE', 400: '#34B887', 500: '#1A9B6C', 600: '#138059', 700: '#0F6347', 800: '#0B4A36', 900: '#073326' },
+        neon: '#34B887',
+        gold: { DEFAULT: '#D4A537', light: '#F3D27A', hover: '#C0922B', text: '#8A641B', tint: '#F7EBC8', on: '#2A1D04' },
+        accent: { 300: '#8FE0BC', 400: '#4CC794', 500: '#2DB27C', 600: '#1A9B6C' },
       },
-      fontFamily: { sans: ['Inter', 'Noto Sans Arabic', 'IBM Plex Sans Arabic', 'system-ui', 'sans-serif'], arabic: ['IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Inter', 'system-ui', 'sans-serif'] },
+      fontFamily: {
+        // Inter for English + French, Cairo for Arabic. The active family is switched by html[lang] in warm.css.
+        sans: ['var(--f-body)'],
+        arabic: ['Cairo', 'Inter', 'system-ui', 'sans-serif'],
+      },
       // warm home palette, also usable as Tailwind classes (bg-gold, bg-warm-bg, text-gold-text ...)
       boxShadow: {
-        glow: '0 0 60px -10px rgba(0,214,160,.55)',
-        accent: '0 10px 30px -8px rgba(0,214,160,.55)',
-        neon: '0 0 0 1px rgba(32,230,207,.35), 0 0 38px -6px rgba(32,230,207,.5)',
-        float: '0 30px 80px -24px rgba(6,26,51,.55)',
-        card: '0 1px 2px rgba(4,13,28,.06), 0 14px 40px -12px rgba(4,13,28,.2)',
+        glow: '0 0 60px -10px rgba(26,155,108,.5)',
+        accent: '0 10px 26px -8px rgba(212,165,55,.55)',
+        neon: '0 0 0 1px rgba(52,184,135,.35), 0 0 38px -6px rgba(52,184,135,.5)',
+        float: '0 30px 80px -24px rgba(5,42,30,.55)',
+        card: '0 1px 2px rgba(5,42,30,.06), 0 14px 40px -12px rgba(5,42,30,.18)',
       },
-      backgroundImage: { 'accent-grad': 'linear-gradient(180deg,#20E6CF 0%,#00D6A0 100%)' },
+      backgroundImage: { 'accent-grad': 'linear-gradient(180deg,#E6BD55 0%,#D4A537 100%)' },
       keyframes: {
         float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-14px)' } },
         pulseGlow: { '0%,100%': { opacity: '.55' }, '50%': { opacity: '1' } },
