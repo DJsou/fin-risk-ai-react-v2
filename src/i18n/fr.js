@@ -15,12 +15,22 @@ export default {
   },
   brand: { tagline: 'Analyse et gestion des risques financiers grâce à l\'intelligence artificielle', slogan: 'Ensemble vers une gestion financière plus sûre' },
   auth: {
+    toHome: 'Retour à l\'accueil',
     welcome: 'Bon retour', sub: 'Connectez-vous pour accéder à votre plateforme', email: 'Adresse e-mail', password: 'Mot de passe',
     remember: 'Se souvenir de moi', forgot: 'Mot de passe oublié ?', submit: 'Se connecter', or: 'ou', noAccount: "Vous n'avez pas de compte ?", create: 'Créer un nouveau compte',
     haveAccount: 'Vous avez déjà un compte ?', signIn: 'Se connecter', showPw: 'Afficher le mot de passe', hidePw: 'Masquer le mot de passe', social: 'Se connecter avec', demoSocial: "Cette option n'est pas activée dans la démo",
     quick: 'Connexion rapide (démo) :', name: 'Nom complet', confirm: 'Confirmer le mot de passe', code: 'Code', back: "Retour à l'accueil",
   },
-  trusted: { title: 'La confiance d\'organisations tournées vers l\'avenir', sub: 'Marques fictives affichées à titre d\'illustration.' },
+  trusted: {
+    title: "La confiance d'organisations tournées vers l'avenir", sub: "Marques fictives affichées à titre d'illustration.",
+    prev: 'Précédent', next: 'Suivant', go: 'Afficher',
+    stats: [
+      { value: 15, suffix: '+', label: 'Types de risques', desc: 'Couverture complète des risques de marché, de crédit et opérationnels' },
+      { value: 50, suffix: '+', label: 'Institutions partenaires', desc: 'Institutions financières et bancaires de tous les secteurs' },
+      { value: 98, suffix: '%+', label: 'Précision des prévisions', desc: "Analyse et gestion des risques financiers grâce à l'intelligence artificielle" },
+    ],
+    chips: ['Scénarios de prévision', 'Tests de résistance', 'Risque de change', 'Risque de conformité', 'Risque opérationnel'],
+  },
   stats: [
     { value: 24, suffix: '/7', label: 'Surveillance continue', desc: 'Suivi permanent de tous les indicateurs de risque' },
     { value: 15, suffix: '+', label: 'Types de risques', desc: 'Couverture complète des risques de marché, de crédit, de liquidité et opérationnels' },
@@ -118,7 +128,7 @@ export default {
     rights: 'Tous droits réservés.', privacy: 'Politique de confidentialité', terms: 'Conditions d\'utilisation',
   },
   assistant: {
-    title: 'Assistant IA', sub: 'Réponses simulées', open: 'Ouvrir l\'assistant', close: 'Fermer l\'assistant', ph: 'Interrogez vos risques…', send: 'Envoyer',
+    title: 'Assistant IA', sub: 'Réponses simulées', open: 'Ouvrir l\'assistant', close: 'Fermer l\'assistant', ph: 'Interrogez vos risques…', send: 'Envoyer', ask: 'Demandez à l\'assistant IA', online: 'En ligne',
     hello: 'Bonjour 👋 Je suis l\'assistant de démonstration de Fin Risk AI. Posez-moi des questions sur le score de risque, les scénarios ou les rapports.',
     suggestions: ['Expliquer mon score de risque', 'Quels sont mes principaux risques ?', 'Proposer un plan d\'atténuation'],
     replies: {

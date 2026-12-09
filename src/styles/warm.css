@@ -474,17 +474,7 @@ html[lang='ar'] .w-cta h2 { line-height: 1.35; letter-spacing: 0; max-width: 22c
    Layers (all CSS, same photo as desktop): bg = towers, ::before = green dome, ::after = laptop + table.
    ========================================================================== */
 @media (max-width: 1023px) {
-  .w-hero { --dome: 21%; background: #cfe0e6; }
-  .w-hero__layer { display: none; }
-  .w-hero__bg { background: #cfe0e6 url('/fin-risk-ai-react-v2/images/brand/hero-bg.jpg') 24% 0 / 215% auto no-repeat; }
-  /* soft sky wash so the header stays readable */
-  .w-hero__bg::before { content: ''; position: absolute; z-index: 1; inset: var(--dome) -14% 0 -14%; height: auto; border-radius: 50% 50% 0 0 / 11% 11% 0 0; transform: rotate(-3deg); transform-origin: 50% 100%; background: linear-gradient(180deg, rgba(5, 42, 30, .72) 0%, rgba(5, 42, 30, .5) 45%, rgba(5, 42, 30, .62) 100%), url('/fin-risk-ai-react-v2/images/brand/hero-wave.jpg') 50% 100% / 170% auto no-repeat, #0b4a36; box-shadow: 0 -10px 40px -10px rgba(5, 42, 30, .5); }
-  .w-hero__bg::after { content: ''; position: absolute; z-index: 2; inset: 0; background: url('/fin-risk-ai-react-v2/images/brand/hero-laptop.webp') left 1.5% bottom 3.3rem / 92% auto no-repeat, linear-gradient(180deg, rgba(222, 226, 223, 0) 0, #dfe3e0 38%, #c9cecb 100%) bottom / 100% 5.2rem no-repeat; pointer-events: none; }
-  .w-hero__grid { z-index: 3; padding-top: calc(var(--dome) * 0 + 11.2rem); padding-bottom: calc(100vw * .5 + 2.2rem); }
-  .w-hero h1, .w-hero p { text-shadow: none; }
-  .w-hero__stats { z-index: 4; }
-  .w-hero__stats ul { box-shadow: 0 20px 48px -20px rgba(5, 42, 30, .5), 0 2px 6px rgba(5, 42, 30, .06); }
-
+  /* hero layout for phones lives in phone.css (taller hero, larger copy, big laptop) */
   /* header: same light, transparent look as desktop (green logo, dark text), tagline kept */
   .w-nav--over:not(.w-nav--solid) { background: linear-gradient(180deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .22) 60%, rgba(255, 255, 255, 0) 100%); }
   .w-nav--over.w-nav--glass:not(.w-nav--solid) { background: rgba(255, 255, 255, .55); }
@@ -499,25 +489,4 @@ html[lang='ar'] .w-cta h2 { line-height: 1.35; letter-spacing: 0; max-width: 22c
   .w-nav__bar { min-height: 4.9rem; gap: .6rem; }
   .w-nav--over { margin-bottom: -4.9rem; }
   .w-nav__bar { padding-inline: clamp(.9rem, 4vw, 2rem); }
-}
-
-/* ---------- assistant chat on phones: compact card above the robot, never reaching the header ---------- */
-@media (max-width: 820px) {
-  .w-chat { display: flex; flex-direction: column; inset-inline: auto 1rem; width: min(19.5rem, calc(100vw - 2rem)); bottom: 9.6rem; max-height: calc(100vh - 9.6rem - 6.8rem); max-height: calc(100dvh - 9.6rem - 6.8rem); border-radius: 18px; }
-  .w-chat[hidden] { display: none; }
-  .w-chat__head { flex: none; gap: .7rem; padding: .7rem .9rem; border-radius: 18px 18px 0 0; }
-  .w-chat__head b { font-size: .95rem; }
-  .w-chat__head small { font-size: .7rem; }
-  .w-chat__avatar { width: 2.1rem; height: 2.1rem; }
-  .w-chat__x { width: 1.9rem; height: 1.9rem; }
-  .w-chat__log { flex: 1 1 auto; min-height: 5.5rem; height: auto; max-height: 11rem; padding: .7rem; gap: .45rem; font-size: .82rem; }
-  .w-chat__msg { padding: .5rem .75rem; border-radius: 12px; line-height: 1.6; }
-  .w-chat__sug { flex: none; gap: .35rem; padding: .5rem .7rem 0; }
-  .w-chat__sug button { padding: .3rem .6rem; font-size: .72rem; }
-  .w-chat form { flex: none; gap: .4rem; padding: .7rem; }
-  .w-chat input { height: 2.4rem; font-size: .85rem; border-radius: 10px; }
-  .w-chat form button { width: 2.4rem; height: 2.4rem; border-radius: 10px; }
-  .w-assist.is-open .w-bot { bottom: 3.9rem; width: 4.2rem; height: 4.2rem; }
-  .w-assist.is-open .w-bot__robot { width: 3.2rem; }
-  .w-bot__x { inset-inline-end: 1.5rem; width: 2.4rem; height: 2.4rem; }
 }

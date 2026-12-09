@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Block under the hero: candle pager + proof numbers + risk pills + trusted-by line.
+   Motion (scoped here, all off for reduced motion): the active candle grows and its wick stretches, and the pills light up in step with the pager.
+   ========================================================================== */
+.tr { --tr-ink: #0b3d2e; --tr-slide: -2.2rem; padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--w-bg); }
+[dir='rtl'] .tr { --tr-slide: 2.2rem; }
+
+/* ---------- pager ---------- */
+.tr__pager { display: flex; align-items: flex-end; justify-content: center; gap: clamp(1rem, 3vw, 2.2rem); }
+.tr__arrow { display: grid; place-items: center; flex: none; width: 3.1rem; height: 3.1rem; align-self: center; border: 1px solid #d3dcd7; border-radius: 50%; background: #fff; color: #0a1f18; cursor: pointer; transition: border-color .2s ease, background-color .2s ease, transform .15s ease, color .2s ease; }
+.tr__arrow:hover { border-color: var(--tr-ink); background: var(--tr-ink); color: #fff; }
+.tr__arrow:active { transform: scale(.92); }
+.tr__candles { display: flex; align-items: flex-end; gap: .1rem; height: 3.6rem; }
+.tr__candle { position: relative; display: block; width: 1.9rem; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.tr__candle::after { content: ''; position: absolute; inset: -.2rem 0; }     /* bigger tap target than the hairline */
+.tr__wick { position: absolute; bottom: .1rem; inset-inline-start: 50%; width: 1.5px; height: 1.45rem; margin-inline-start: -.75px; background: #55655e; transition: height .55s cubic-bezier(.22, 1, .36, 1), background-color .3s ease; }
+.tr__body { position: absolute; bottom: .1rem; inset-inline-start: 50%; width: .42rem; height: 1.5rem; margin-inline-start: -.21rem; border-radius: 1px; background: var(--tr-ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+.tr__candle:hover .tr__wick { background: var(--tr-ink); }
+.tr__candle.is-on .tr__wick { height: 3.45rem; background: var(--tr-ink); }
+.tr__candle.is-on .tr__body { transform: scaleY(1); animation: tr-pulse 3.4s ease-in-out infinite; }
+.tr__candle:focus-visible { outline: 3px solid var(--w-green-2); outline-offset: 2px; }
+@keyframes tr-pulse { 0%, 100% { filter: none; } 50% { filter: brightness(1.7); } }
+
+/* ---------- risk pills ---------- */
+.tr__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; list-style: none; }
+.tr__chips li { display: inline-flex; align-items: center; gap: .6rem; padding: .62rem 1.25rem; border: 1px solid var(--w-line); border-radius: 999px; background: #fffef9; color: var(--w-ink); font-size: clamp(.88rem, .82rem + .25vw, 1rem); font-weight: 700; white-space: nowrap; transition: background-color .35s ease, color .35s ease, border-color .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease; }
+.tr__chips li span { flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: #2fb36d; transition: background-color .35s ease, transform .35s ease; }
+.tr__chips li.is-on { background: var(--tr-ink); border-color: var(--tr-ink); color: #fff; transform: translateY(-3px); box-shadow: 0 12px 22px -14px rgba(5, 42, 30, .7); }
+.tr__chips li.is-on span { background: #F3D27A; transform: scale(1.25); }
+
+/* ---------- trusted-by ---------- */
+.tr__trust { margin-top: clamp(2.2rem, 4vw, 3.2rem); text-align: center; }
+.tr__trust p { font-size: clamp(.85rem, .8rem + .2vw, .98rem); font-weight: 600; color: var(--w-muted); }
+.tr__trust ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 0; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.tr__trust li { display: inline-flex; align-items: center; font-family: 'Inter', system-ui, sans-serif; font-size: clamp(.82rem, .76rem + .25vw, .98rem); font-weight: 500; color: #8a8f88; white-space: nowrap; }
+.tr__trust li + li::before { content: ''; width: .32rem; height: .32rem; margin-inline: clamp(.7rem, 1.6vw, 1.15rem); border-radius: 50%; background: #c9cbc3; }
+.tr__trust small { display: block; margin-top: 1.3rem; font-size: .78rem; color: var(--w-muted); }
+
+/* ---------- phones: numbers stack, still the same look ---------- */
+@media (max-width: 719px) {
+  .tr__arrow { width: 2.8rem; height: 2.8rem; }
+  .tr__candle { width: 1.6rem; }
+  .tr__chips { gap: .55rem; }
+  .tr__chips li { padding: .55rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tr__wick, .tr__body, .tr__chips li, .tr__chips li span { transition: none; }
+  .tr__candle.is-on .tr__body { animation: none; }
+}

@@ -13,12 +13,22 @@ export default {
   },
   brand: { tagline: 'Financial risk management analysis powered by artificial intelligence', slogan: 'Together toward safer financial management' },
   auth: {
+    toHome: 'Back to home',
     welcome: 'Welcome back', sub: 'Sign in to continue to your platform', email: 'Email address', password: 'Password',
     remember: 'Remember me', forgot: 'Forgot password?', submit: 'Sign in', or: 'or', noAccount: "Don't have an account?", create: 'Create a new account',
     haveAccount: 'Already have an account?', signIn: 'Sign in', showPw: 'Show password', hidePw: 'Hide password', social: 'Sign in with', demoSocial: 'This option is not enabled in the demo',
     quick: 'Quick demo sign-in:', name: 'Full name', confirm: 'Confirm password', code: 'Code', back: 'Back to home',
   },
-  trusted: { title: 'Trusted by forward-thinking organizations', sub: 'Fictional demo brands shown for layout purposes.' },
+  trusted: {
+    title: 'Trusted by forward-thinking organizations', sub: 'Fictional demo brands shown for layout purposes.',
+    prev: 'Previous', next: 'Next', go: 'Show',
+    stats: [
+      { value: 15, suffix: '+', label: 'Risk types', desc: 'Full coverage of market, credit and operational risk' },
+      { value: 50, suffix: '+', label: 'Partner institutions', desc: 'Financial and banking institutions across many sectors' },
+      { value: 98, suffix: '%+', label: 'Prediction accuracy', desc: 'Financial risk analysis and management powered by artificial intelligence' },
+    ],
+    chips: ['Forecast scenarios', 'Stress tests', 'Currency risk', 'Compliance risk', 'Operational risk'],
+  },
   stats: [
     { value: 24, suffix: '/7', label: 'Continuous monitoring', desc: 'Round-the-clock monitoring of all risk indicators' },
     { value: 15, suffix: '+', label: 'Risk types', desc: 'Full coverage of market, credit, liquidity and operational risk' },
@@ -116,7 +126,7 @@ export default {
     rights: 'All rights reserved.', privacy: 'Privacy policy', terms: 'Terms of service',
   },
   assistant: {
-    title: 'AI assistant', sub: 'Simulated responses', open: 'Open assistant', close: 'Close assistant', ph: 'Ask about your risk…', send: 'Send',
+    title: 'AI assistant', sub: 'Simulated responses', open: 'Open assistant', close: 'Close assistant', ph: 'Ask about your risk…', send: 'Send', ask: 'Ask the AI assistant', online: 'Online now',
     hello: 'Hi 👋 I am the Fin Risk AI demo assistant. Ask me about risk scores, scenarios or reports.',
     suggestions: ['Explain my risk score', 'What are my top risks?', 'Suggest a mitigation plan'],
     replies: {

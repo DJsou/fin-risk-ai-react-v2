@@ -1,4 +1,5 @@
 import Hero from '../components/sections/Hero';
+import Ticker from '../components/sections/Ticker';
 import Trusted from '../components/sections/Trusted';
 import Platform from '../components/sections/Platform';
 import Capabilities from '../components/sections/Capabilities';
@@ -17,6 +18,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Ticker />
       <Trusted />
       <Platform />
       <Capabilities />

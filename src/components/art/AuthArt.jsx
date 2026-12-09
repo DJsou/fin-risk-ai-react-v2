@@ -19,7 +19,7 @@ export default function AuthArt({ className = '' }) {
       </defs>
 
       {/* skyline: the green towers from the reference photo */}
-      <image href={asset('images/brand/auth-skyline.jpg')} x="-20" y="150" width="560" height="290" preserveAspectRatio="xMidYMid slice" opacity=".5" />
+      <image href={asset('/images/brand/auth-skyline.jpg')} x="-20" y="150" width="560" height="290" preserveAspectRatio="xMidYMid slice" opacity=".5" />
       <rect x="0" y="150" width="520" height="290" fill="#052A1E" fillOpacity=".35" />
       <rect x="0" y="140" width="520" height="150" fill={`url(#${g('top')})`} />
       <rect x="0" y="230" width="520" height="190" fill={`url(#${g('fade')})`} />

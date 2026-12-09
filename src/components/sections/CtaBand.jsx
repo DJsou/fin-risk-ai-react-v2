@@ -9,7 +9,7 @@ export default function CtaBand() {
   const t = useT();
   return (
     <section id="start" className="w w-cta">
-      <img src={asset('images/team-meeting.jpg')} alt={t.photos.meeting} loading="lazy" />
+      <img src={asset('/images/team-meeting.jpg')} alt={t.photos.meeting} loading="lazy" />
       <Reveal className="w-wrap">
         <h2>{t.cta.title}</h2>
         <p>{t.cta.text}</p>

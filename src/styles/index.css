@@ -2,6 +2,10 @@
 @import './warm.css';
 @import './auth.css';
 @import './responsive.css';
+@import './assistant.css';
+@import './ticker.css';
+@import './trusted.css';
+@import './phone.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

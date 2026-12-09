@@ -7,7 +7,7 @@ export default function Logo({ className = 'h-10', showText = true, subtitle = t
   return (
     <span className="inline-flex items-center gap-3" dir="ltr">
       <span className="inline-grid place-items-center rounded-xl bg-white p-1.5">
-        <img src={asset('images/brand/logo-mark.png')} alt="" className={`${className} w-auto`} />
+        <img src={asset('/images/brand/logo-mark.png')} alt="" className={`${className} w-auto`} />
       </span>
       {showText && (
         <span className="leading-tight">

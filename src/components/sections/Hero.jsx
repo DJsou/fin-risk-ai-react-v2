@@ -15,8 +15,9 @@ export default function Hero() {
     <section id="top" className="w w-hero">
       <div className="w-hero__bg" role="img" aria-label="FinRisk AI risk analytics dashboard on a laptop in front of glass towers">
         <picture>
-          <source srcSet={asset('images/brand/hero-bg.webp')} type="image/webp" />
-          <img className="w-hero__layer" src={asset('images/brand/hero-bg.jpg')} alt="" width="1344" height="756" fetchpriority="high" />
+          <source media="(max-width: 1023px)" srcSet={asset('/images/brand/hero-phone.webp')} type="image/webp" />
+          <source srcSet={asset('/images/brand/hero-bg.webp')} type="image/webp" />
+          <img className="w-hero__layer" src={asset('/images/brand/hero-bg.jpg')} alt="" width="1344" height="756" fetchpriority="high" />
         </picture>
       </div>
       <div className="w-hero__grid">

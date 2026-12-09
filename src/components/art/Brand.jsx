@@ -9,7 +9,7 @@ export default function Brand({ tagline = true, tone = 'dark' }) {
   const t = useT();
   return (
     <span className={`w-brand${tone === 'light' ? ' w-brand--light' : ''}`}>
-      <span className="w-brand__mark"><img src={asset('images/brand/logo-mark.png')} alt="" width="252" height="300" /></span>
+      <span className="w-brand__mark"><img src={asset('/images/brand/logo-mark.png')} alt="" width="252" height="300" /></span>
       <span className="w-brand__text">
         <b>FinRisk AI</b>
         {tagline && <small>{t.brand.tagline}</small>}

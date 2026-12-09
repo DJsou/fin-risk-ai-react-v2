@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Phone / small-tablet home hero — ONE full-bleed picture (public/images/brand/hero-phone.webp, 720 x 780 design) exactly like
+   the approved reference: glass towers behind the copy, the laptop at the bottom-start, the stats card straddling the bottom edge.
+   Every size is in vw (720px wide design / 7.2 = 1vw), so the whole hero scales as one picture. Desktop (>= 1024px) is untouched.
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .w-hero { --hh: 108.34vw; min-height: var(--hh); height: var(--hh); margin-bottom: 11vw; background: #d9e6ee; }
+  .w-hero::after { height: 11vw; }
+  .w-hero__bg { background: none; }
+  .w-hero__bg::before, .w-hero__bg::after { content: none; }
+  .w-hero__layer { inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; object-position: 50% 100%; -webkit-mask-image: none; mask-image: none; }
+  /* only a light green tint on the glass behind the copy, so the picture stays one picture */
+  .w-hero::before { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; background: linear-gradient(200deg, rgba(5, 42, 30, .30) 0%, rgba(5, 42, 30, .16) 45%, rgba(5, 42, 30, 0) 70%); }
+  [dir='ltr'] .w-hero::before { background: linear-gradient(160deg, rgba(5, 42, 30, .30) 0%, rgba(5, 42, 30, .16) 45%, rgba(5, 42, 30, 0) 70%); }
+
+  .w-hero__grid { position: relative; z-index: 3; display: block; min-height: 0; padding: 32vw 3.9vw 0; }
+  .w-hero__panel { align-items: flex-start; max-width: none; }
+  .w-hero h1 { max-width: none; font-size: 7.8vw; line-height: 1.25; white-space: nowrap; }
+  .w-hero h1 span + span { margin-top: .5vw; font-size: .54em; line-height: 1.45; white-space: normal; }
+  .w-hero p { margin-top: 4.2vw; max-width: 52vw; font-size: 3vw; line-height: 1.72; color: #fff; text-shadow: 0 1px 10px rgba(5, 42, 30, .55); }
+  .w-hero .w-btn { margin-top: 3.2vw; min-height: max(7.8vw, 2.3rem); min-width: 25vw; padding: 0 3vw; gap: 1.6vw; font-size: 2.9vw; box-shadow: 0 12px 24px -12px rgba(5, 42, 30, .65); }
+  .w-hero .w-hero__arrow { width: 4vw; height: 4vw; min-width: 1.4rem; min-height: 1.4rem; }
+  .w-hero .w-hero__arrow svg { width: 60%; height: 60%; }
+
+  .w-hero__stats { z-index: 4; transform: translateY(50%); padding-inline: 3.9vw; }
+  .w-hero__stats ul { width: min(100%, 40rem); padding-block: 3.6vw; border-radius: 3.9vw; }
+  .w-hero__stats b { font-size: 5.4vw; }
+  .w-hero__stats span { font-size: 3vw; }
+}

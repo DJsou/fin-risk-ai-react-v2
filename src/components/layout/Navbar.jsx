@@ -81,7 +81,7 @@ export default function Navbar() {
             {NAV_SECTIONS.map(({ id, key }) => (
               <a
                 key={id}
-                href={`/#${id}`}
+                href={`${import.meta.env.BASE_URL}#${id}`}
                 className="w-nav__link"
                 onClick={go(id)}
                 aria-current={
@@ -143,7 +143,7 @@ export default function Navbar() {
               {NAV_SECTIONS.map(({ id, key }) => (
                 <a
                   key={id}
-                  href={`/#${id}`}
+                  href={`${import.meta.env.BASE_URL}#${id}`}
                   onClick={go(id)}
                   aria-current={
                     onHome && active === id ? 'true' : undefined

@@ -4,9 +4,9 @@ import Reveal from '../ui/Reveal';
 import { useT } from '../../i18n';
 
 const PHOTOS = [
-  [asset('images/working-session.jpg'), 'session', '58% 50%'],
-  [asset('images/analyst-tablet.jpg'), 'tablet', '50% 40%'],
-  [asset('images/boardroom.jpg'), 'board', '28% 50%'],
+  [asset('/images/working-session.jpg'), 'session', '58% 50%'],
+  [asset('/images/analyst-tablet.jpg'), 'tablet', '50% 40%'],
+  [asset('/images/boardroom.jpg'), 'board', '28% 50%'],
 ];
 
 /** Three steps, each led by a real photo. */

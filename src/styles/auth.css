@@ -12,7 +12,7 @@
   --au-muted: #4f655c;
   --au-line: #e7ecea;
   --au-bg: #fbfcfb;
-  --au-fit: 43;                       /* em of vertical space the stacked (mobile) layout needs */
+  --au-fit: 55;                       /* em of vertical space the stacked (mobile) layout needs */
   --au-field-h: 3.3em;
   --au-fs: clamp(9px, min(max(1rem, 14px), calc(100vh / var(--au-fit))), 40px);
   --au-fs: clamp(9px, min(max(1rem, 14px), calc(100dvh / var(--au-fit))), 40px);
@@ -25,6 +25,16 @@
 :where(.au) :is(h1, p) { margin: 0; }
 :where(.au) a { color: inherit; text-decoration: none; }
 :where(.au) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* ---------- back to home (top corner of the screen, on the green band on phones and the form column on desktop) ---------- */
+.au { position: relative; }
+.au__back { position: absolute; z-index: 5; top: .9em; inset-inline-start: 1em; display: inline-grid; place-items: center; width: 2.7em; height: 2.7em; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, .96); border: 1.5px solid var(--au-line); box-shadow: 0 6px 16px -8px rgba(5, 42, 30, .5); color: var(--au-ink); transition: background-color .2s ease, transform .15s ease, border-color .2s ease; }
+.au__back svg { flex: none; width: 1.3em; height: 1.3em; transition: transform .2s ease; }
+[dir='ltr'] .au__back svg { transform: scaleX(-1); }
+.au__back:hover { background: #fff; border-color: #b9d8c8; }
+.au__back:hover svg { transform: translateX(3px); }
+[dir='ltr'] .au__back:hover svg { transform: scaleX(-1) translateX(3px); }
+.au__back:focus-visible { outline: 3px solid var(--w-green-2); outline-offset: 2px; }
 
 /* ---------- form side ---------- */
 .au__form { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; padding: 1.4em clamp(1.1em, 5vw, 3em); background: var(--au-bg); }
@@ -82,27 +92,25 @@
 .au__note { margin-top: 1.2em; padding: .9em 1em; border-radius: .8em; background: var(--w-green-tint); color: var(--w-night); font-size: .9em; font-weight: 700; }
 .au__note a { text-decoration: underline; }
 
-/* ---------- brand side: compact band on top (phones / portrait tablets) ---------- */
-.au__art { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; overflow: hidden; order: -1; min-width: 0; background: #032d25 url('/fin-risk-ai-react-v2/images/brand/auth-bg.jpg') center bottom / cover no-repeat; color: #fff; }
-.au__scene { display: none; }
-.au__art::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(3, 45, 37, .78) 0%, rgba(3, 45, 37, .55) 100%); }
-.au__brand { display: grid; justify-items: center; gap: .1em; padding: .9em 1em .8em; text-align: center; }
-.au__logo { width: 3.6em; height: auto; aspect-ratio: 375 / 349; object-fit: contain; }
-.au__name { margin-top: .1em; font-family: 'Inter', system-ui, sans-serif; font-size: 1.7em; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; color: #f6f8f2; }
-.au__slogan { font-family: var(--f-head); font-size: .95em; font-weight: 700; line-height: 1.5; color: #f3e7c4; }
+/* ---------- brand side: the SAME artwork on every screen (deep-green panel, logo, name, slogan, shield + skyline).
+   Desktop: left half of the screen. Phones / portrait tablets: a panel on top that the form sheet slides up over. ---------- */
+.au__art { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; order: -1; min-width: 0; container-type: size; height: clamp(15em, 40dvh, 27em); background: linear-gradient(180deg, #052f26 0%, #06382c 40%, #0a4234 100%); color: #fff; }
+/* scene: bottom-anchored, always covers the panel width, its top edge melts into the panel colour */
+.au__scene { display: block; position: absolute; inset-inline: 0; bottom: 0; z-index: -1; width: 100%; height: 57%; object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%); mask-image: linear-gradient(180deg, transparent 0, #000 20%); }
+/* brand block is sized from the panel itself (container units), so logo / name / slogan never touch the shield */
+.au__brand { --s: min(88cqw, 100cqh); display: grid; justify-items: center; gap: 0; padding: 0; padding-top: 6cqh; text-align: center; }
+.au__logo { width: calc(var(--s) * .2); height: auto; aspect-ratio: 375 / 349; object-fit: contain; }
+.au__name { margin-top: calc(var(--s) * .035); font-family: 'Inter', system-ui, sans-serif; font-size: calc(var(--s) * .072); line-height: 1.15; font-weight: 800; letter-spacing: -.01em; color: #f6f8f2; }
+.au__slogan { margin-top: calc(var(--s) * .02); font-family: var(--f-head); font-size: calc(var(--s) * .037); font-weight: 700; line-height: 1.5; color: #f3e7c4; }
+/* phones: the form is a white sheet with rounded top corners lying over the bottom edge of the panel */
+.au__form { z-index: 2; margin-top: -1.6em; padding-top: 1.9em; border-radius: 1.7em 1.7em 0 0; align-items: flex-start; }
 
 /* ---------- two columns: desktop, laptop, landscape tablets / phones ---------- */
 @media (min-width: 900px), (min-width: 640px) and (orientation: landscape) {
   .au { --au-fit: 36; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .au__form { padding-block: 1.2em; }
-  .au__art::before { display: none; }
-  .au__art { order: 0; container-type: size; justify-content: flex-start; background: linear-gradient(180deg, #052f26 0%, #06382c 40%, #0a4234 100%); }
-  /* scene: bottom-anchored, always covers the panel width, its top edge melts into the panel colour */
-  .au__scene { display: block; position: absolute; inset-inline: 0; bottom: 0; z-index: -1; width: 100%; height: 62%; object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%); mask-image: linear-gradient(180deg, transparent 0, #000 20%); }
-  /* brand block is sized from the panel itself (container units), so logo / name / slogan never touch the shield */
-  .au__brand { --s: min(100cqw, 78cqh); gap: 0; padding: 0; padding-top: 7.5cqh; }
-  .au__logo { width: calc(var(--s) * .2); }
-  .au__name { margin-top: calc(var(--s) * .035); font-size: calc(var(--s) * .072); }
-  .au__slogan { margin-top: calc(var(--s) * .02); font-size: calc(var(--s) * .037); }
+  .au__form { align-items: center; margin-top: 0; padding-block: 1.2em; border-radius: 0; }
+  .au__art { order: 0; height: auto; }
+  .au__scene { height: 62%; }
+  .au__brand { --s: min(100cqw, 78cqh); padding-top: 7.5cqh; }
 }
 @media (prefers-reduced-motion: reduce) { .au-btn, .au-input, .au-check input { transition: none; } }

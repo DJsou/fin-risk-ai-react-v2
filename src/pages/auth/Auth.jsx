@@ -75,6 +75,7 @@ export default function Auth({ mode }) {
 
   return (
     <section className="au">
+      <Link to="/" className="au__back" aria-label={a.toHome} title={a.toHome}><ArrowRight size={20} strokeWidth={2} aria-hidden="true" /></Link>
       <div className="au__form">
         <div className="au__card">
           <h1 className="au__title">{title}{mode === 'login' && <span aria-hidden="true"> 👋</span>}</h1>
@@ -118,9 +119,9 @@ export default function Auth({ mode }) {
       </div>
 
       <aside className="au__art" aria-label="FinRisk AI">
-        <img className="au__scene" src={asset('images/brand/auth-scene.jpg')} alt="" width="1024" height="1024" />
+        <img className="au__scene" src={asset('/images/brand/auth-scene.jpg')} alt="" width="1024" height="1024" />
         <div className="au__brand">
-          <img className="au__logo" src={asset('images/brand/auth-logo.png')} alt="" width="375" height="349" />
+          <img className="au__logo" src={asset('/images/brand/auth-logo.png')} alt="" width="375" height="349" />
           <p className="au__name">FinRisk AI</p>
           <p className="au__slogan">{t.brand.slogan}</p>
         </div>
