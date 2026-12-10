@@ -1,4 +1,5 @@
-import { Link, useState } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useApp, useL, useW, ROLES } from '../../app/ctx';
 import { useLang } from '../../i18n';
 import { useCollection, log } from '../../services/store';

@@ -7,13 +7,16 @@ export default {
   nav: { home: 'Accueil', features: 'Fonctionnalités', product: 'Capacités', intelligence: 'IA', pricing: 'Tarifs', faq: 'FAQ', contact: 'Contact', menu: 'Menu', pages: 'Pages' },
   hero: {
     badge: 'Un risque mieux maîtrisé. Un avenir plus solide.',
-    title1: 'Votre partenaire intelligent',
-    title2: 'pour une gestion intelligente des risques financiers',
-    text: 'Une plateforme complète pour analyser et anticiper les risques et prendre des décisions financières plus sûres et plus efficaces.',
+    title1: 'Partenaire Intelligent',
+    title2: 'Pour une gestion intelligente\ndes risques financiers',
+    text: 'Une plateforme intégrée pour analyser les risques,\net prendre des décisions financières plus efficaces.',
     cta1: 'Commencer',
     stats: [{ v: '+15', l: 'Types de risques' }, { v: '+50', l: 'Institutions partenaires' }, { v: '+98%', l: 'Précision des prévisions' }],
   },
-  brand: { tagline: 'Analyse et gestion des risques financiers grâce à l\'intelligence artificielle', slogan: 'Ensemble vers une gestion financière plus sûre' },
+  brand: {
+    tagline: 'Pour une gestion intelligente\ndes risques financiers',
+    slogan: 'Ensemble vers une gestion financière plus sûre'
+  },
   auth: {
     toHome: 'Retour à l\'accueil',
     welcome: 'Bon retour', sub: 'Connectez-vous pour accéder à votre plateforme', email: 'Adresse e-mail', password: 'Mot de passe',

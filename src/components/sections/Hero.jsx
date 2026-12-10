@@ -22,7 +22,10 @@ export default function Hero() {
       </div>
       <div className="w-hero__grid">
         <div className="w-hero__panel">
-          <h1><span>{t.hero.title1}</span><span>{t.hero.title2}</span></h1>
+          <h1>
+            <span className="w-hero__title1">{t.hero.title1}</span>
+            <span>{t.hero.title2}</span>
+          </h1>
           <p>{t.hero.text}</p>
           <Btn as={Link} to="/login">{t.hero.cta1}<span className="w-hero__arrow" aria-hidden="true"><ArrowRight size={18} className="w-flip" /></span></Btn>
         </div>

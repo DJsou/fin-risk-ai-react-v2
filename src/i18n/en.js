@@ -5,7 +5,7 @@ export default {
   nav: { home: 'Home', features: 'Features', product: 'Capabilities', intelligence: 'AI', pricing: 'Pricing', faq: 'FAQ', contact: 'Contact us', menu: 'Menu', pages: 'Pages' },
   hero: {
     badge: 'Smarter Risk. Stronger Future.',
-    title1: 'Your smart partner',
+    title1: 'Intelligent Partner',
     title2: 'for intelligent financial risk management',
     text: 'An integrated platform to analyze and predict risks and make safer, more effective financial decisions.',
     cta1: 'Get started',
