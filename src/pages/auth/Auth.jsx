@@ -1,10 +1,10 @@
-import { asset } from '../../utils/asset';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, User, KeyRound } from 'lucide-react';
 import { useApp, useW } from '../../app/ctx';
 import { useLang, useT } from '../../i18n';
 import { log } from '../../services/store';
+import AuthScene, { AnimatedMark, Typed } from '../../components/art/AuthScene';
 
 /* Titles and helper lines per screen, as "AR|EN". Sign-in uses the wording from the design (see i18n auth.*). */
 const T = {
@@ -119,11 +119,11 @@ export default function Auth({ mode }) {
       </div>
 
       <aside className="au__art" aria-label="FinRisk AI">
-        <img className="au__scene" src={asset('/images/brand/auth-scene.jpg')} alt="" width="1024" height="1024" />
+        <AuthScene />
         <div className="au__brand">
-          <img className="au__logo" src={asset('/images/brand/auth-logo.png')} alt="" width="375" height="349" />
-          <p className="au__name">FinRisk AI</p>
-          <p className="au__slogan">{t.brand.slogan}</p>
+          <AnimatedMark className="au__logo" />
+          <p className="au__name au-a-name">FinRisk AI</p>
+          <p className="au__slogan"><Typed key={lang} text={t.brand.slogan} /></p>
         </div>
       </aside>
     </section>

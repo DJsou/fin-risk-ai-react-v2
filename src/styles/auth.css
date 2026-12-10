@@ -94,14 +94,14 @@
 
 /* ---------- brand side: the SAME artwork on every screen (deep-green panel, logo, name, slogan, shield + skyline).
    Desktop: left half of the screen. Phones / portrait tablets: a panel on top that the form sheet slides up over. ---------- */
-.au__art { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; order: -1; min-width: 0; container-type: size; height: clamp(15em, 40dvh, 27em); background: linear-gradient(180deg, #052f26 0%, #06382c 40%, #0a4234 100%); color: #fff; }
+.au__art { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; order: -1; min-width: 0; container-type: size; height: clamp(16em, 43dvh, 29em); background: linear-gradient(180deg, #052f26 0%, #06382c 40%, #0a4234 100%); color: #fff; }
 /* scene: bottom-anchored, always covers the panel width, its top edge melts into the panel colour */
-.au__scene { display: block; position: absolute; inset-inline: 0; bottom: 0; z-index: -1; width: 100%; height: 57%; object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%); mask-image: linear-gradient(180deg, transparent 0, #000 20%); }
+.au__scene { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; --bs: min(88cqw, 100cqh); --bt: 6cqh; }
 /* brand block is sized from the panel itself (container units), so logo / name / slogan never touch the shield */
 .au__brand { --s: min(88cqw, 100cqh); display: grid; justify-items: center; gap: 0; padding: 0; padding-top: 6cqh; text-align: center; }
 .au__logo { width: calc(var(--s) * .2); height: auto; aspect-ratio: 375 / 349; object-fit: contain; }
 .au__name { margin-top: calc(var(--s) * .035); font-family: 'Inter', system-ui, sans-serif; font-size: calc(var(--s) * .072); line-height: 1.15; font-weight: 800; letter-spacing: -.01em; color: #f6f8f2; }
-.au__slogan { margin-top: calc(var(--s) * .02); font-family: var(--f-head); font-size: calc(var(--s) * .037); font-weight: 700; line-height: 1.5; color: #f3e7c4; }
+.au__slogan { margin-top: calc(var(--s) * .02); font-family: var(--f-head); font-size: calc(var(--s) * .037); font-weight: 700; line-height: 1.5; color: #f2e4ab; text-shadow: 0 1px 12px rgba(2, 30, 22, .55); }
 /* phones: the form is a white sheet with rounded top corners lying over the bottom edge of the panel */
 .au__form { z-index: 2; margin-top: -1.6em; padding-top: 1.9em; border-radius: 1.7em 1.7em 0 0; align-items: flex-start; }
 
@@ -110,7 +110,67 @@
   .au { --au-fit: 36; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .au__form { align-items: center; margin-top: 0; padding-block: 1.2em; border-radius: 0; }
   .au__art { order: 0; height: auto; }
-  .au__scene { height: 62%; }
+  .au__scene { --bs: min(100cqw, 78cqh); --bt: 7.5cqh; }
   .au__brand { --s: min(100cqw, 78cqh); padding-top: 7.5cqh; }
 }
 @media (prefers-reduced-motion: reduce) { .au-btn, .au-input, .au-check input { transition: none; } }
+
+/* ==========================================================================
+   Brand panel animation (real CSS / SVG animation). ONE shared timeline: every part starts at 0s, uses the same easing and
+   finishes together at --au-d; after that only a slow shared glow loop runs.
+   Stage = a square (side --side) that is always fully visible: the whole shield + chart sit right under the slogan, the city on the floor.
+   ========================================================================== */
+.au__scene { --au-d: 1.6s; --au-e: cubic-bezier(.22, .8, .24, 1); }
+.au-st {
+  /* height used by the brand block (logo, name, slogan) so the shield never touches it */
+  --brand: calc(var(--bt) + .38 * var(--bs) + 1.5cqh);
+  --side: min(100cqw, calc((100cqh - var(--brand)) / .5876));
+  position: absolute; width: var(--side); height: var(--side);
+  left: calc((100cqw - var(--side)) / 2); top: calc(100cqh - .82 * var(--side));
+}
+.au-st__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; pointer-events: none; user-select: none; }
+/* wide city (mirror-extended, soft fade baked into its alpha) so phones, which are narrower than tall, are filled edge to edge */
+.au-a-plate-img { left: -37.5%; right: auto; width: 175%; animation: au-city-in var(--au-d) var(--au-e) both; }
+.au-a-orbit { animation: au-orbit-in var(--au-d) var(--au-e) both, au-orbit-live 5s ease-in-out var(--au-d) infinite alternate; }
+.au-a-shield { transform-origin: 50% 48%; animation: au-shield-in var(--au-d) var(--au-e) both, au-shield-lit var(--au-d) ease-in-out both, au-shield-live 4.2s ease-in-out var(--au-d) infinite alternate; }
+.au-a-edge { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0; animation: au-edge var(--au-d) var(--au-e) both; filter: drop-shadow(0 0 7px rgba(255, 233, 140, .95)); }
+.au-a-chart { filter: drop-shadow(0 0 7px rgba(255, 233, 140, .75)); animation: au-chart-glow 4.2s ease-in-out var(--au-d) infinite alternate; }
+.au-a-cbar { transform-box: fill-box; transform-origin: 50% 100%; animation: au-grow var(--au-d) var(--au-e) both; }
+.au-a-cline { stroke-dasharray: 1; stroke-dashoffset: 0; animation: au-draw var(--au-d) var(--au-e) both; }
+.au-a-chead { transform-box: fill-box; transform-origin: 90% 60%; animation: au-pop var(--au-d) var(--au-e) both; }
+
+.au-mark { overflow: visible; }
+.au-mark__glow { filter: drop-shadow(0 0 .5em rgba(246, 218, 126, .6)); animation: au-mark-glow 4s ease-in-out var(--au-d) infinite alternate; }
+.au-a-plate { transform-box: fill-box; transform-origin: 50% 50%; animation: au-wipe var(--au-d) var(--au-e) both; }
+.au-a-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: au-grow var(--au-d) var(--au-e) both; }
+.au-a-line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: au-draw var(--au-d) var(--au-e) both; }
+.au-a-head { transform-box: fill-box; transform-origin: 85% 60%; animation: au-pop var(--au-d) var(--au-e) both; }
+.au__brand { --au-d: 1.6s; --au-e: cubic-bezier(.22, .8, .24, 1); }
+.au-a-name { animation: au-name var(--au-d) var(--au-e) both; }
+.au-a-ch { display: inline-block; animation: au-ch .5s ease-out both; }
+[dir='rtl'] .au__slogan .au-a-ch { white-space: pre; }
+
+@keyframes au-city-in { from { opacity: 0; transform: translateY(3.5%) scale(1.03); } to { opacity: 1; transform: none; } }
+@keyframes au-orbit-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes au-orbit-live { from { opacity: .62; } to { opacity: 1; } }
+@keyframes au-shield-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes au-shield-lit {
+  0%   { filter: brightness(.55) drop-shadow(0 0 0 rgba(255, 226, 130, 0)); }
+  65%  { filter: brightness(1.45) drop-shadow(0 0 1.6em rgba(255, 226, 130, .85)); }
+  100% { filter: brightness(1.08) drop-shadow(0 0 .7em rgba(255, 226, 130, .4)); }
+}
+@keyframes au-shield-live { from { filter: brightness(1.02) drop-shadow(0 0 .5em rgba(255, 226, 130, .3)); } to { filter: brightness(1.22) drop-shadow(0 0 1.1em rgba(255, 226, 130, .6)); } }
+@keyframes au-chart-glow { from { filter: drop-shadow(0 0 4px rgba(255, 233, 140, .5)); } to { filter: drop-shadow(0 0 11px rgba(255, 233, 140, .95)); } }
+@keyframes au-edge { 0% { opacity: 1; stroke-dashoffset: 1; } 70% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+@keyframes au-grow { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes au-wipe { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes au-draw { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes au-pop { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes au-mark-glow { from { filter: drop-shadow(0 0 .25em rgba(246, 218, 126, .45)); } to { filter: drop-shadow(0 0 .75em rgba(246, 218, 126, .95)); } }
+@keyframes au-name { from { opacity: 0; filter: blur(6px); transform: translateY(.35em); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes au-ch { from { opacity: 0; filter: blur(3px); transform: translateY(.18em); } to { opacity: 1; filter: blur(0); transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .au__scene *, .au__brand *, .au-a-ch { animation: none !important; }
+  .au-a-edge { opacity: 0; }
+}
